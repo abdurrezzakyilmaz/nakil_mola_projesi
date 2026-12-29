@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NakilMola Şoför</title>
+<meta name="claude:search" content="NakilMola şoför mobil uygulaması: tır şoförü rotasındaki tesisleri bulur, QR kod ile günlük limitli ödeme yapar, seferini molalarıyla planlar ve harcamalarını görür. Lacivert ve kehribar renkli telefon uygulaması görünümünde bir web uygulaması.">
+<meta name="theme-color" content="#0E1B2C">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="../img/logo.svg">
+<link rel="apple-touch-icon" href="ikon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--n:#0E1B2C;--n2:#16263B;--n3:#1E3048;--a:#F5A524;--p:#F4F1EA;--m:#9AA5B5;--ok:#1F7A4D;--red:#B4411B;--sign:#1652A8}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font:16px/1.5 Inter,system-ui,sans-serif;background:#060C15;color:var(--p);overscroll-behavior:none}
+.app{max-width:460px;margin:0 auto;min-height:100%;background:var(--n);display:flex;flex-direction:column;position:relative}
+@media(min-width:600px){body{padding:24px 0}.app{min-height:calc(100vh - 48px);border-radius:36px;overflow:hidden;box-shadow:0 0 0 10px #04080E,0 40px 90px #000}}
+header{padding:calc(14px + env(safe-area-inset-top)) 18px 14px;background:var(--n);position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff12}
+.hrow{display:flex;align-items:center;gap:10px}
+.hrow img{width:34px;height:34px}
+.brand{font-weight:900;font-size:19px;letter-spacing:-.3px}.brand span{color:var(--a)}
+.who{margin-left:auto;text-align:right;font-size:12px;color:var(--m);background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:4px 0;min-height:44px}
+.who b{display:block;font-size:14px;color:var(--p)}
+.limitc{margin-top:12px;background:var(--a);color:var(--n);border-radius:16px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.limitc span{font-size:13px;font-weight:700}.limitc b{font-size:24px;font-weight:900;letter-spacing:-.5px}
+.limitc .bar{height:6px;background:#0E1B2C33;border-radius:6px;overflow:hidden;margin-top:6px;width:150px}.limitc .bar i{display:block;height:100%;background:var(--n)}
+.mod{font-size:11px;font-weight:700;color:var(--m);margin-top:8px}.mod.on{color:#7EE2A8}
+main{flex:1;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+.ekran[hidden]{display:none}
+h2{font-size:24px;font-weight:900;letter-spacing:-.6px;margin:4px 0 12px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--m);margin:10px 0 5px}
+select,input{width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid #ffffff26;background:var(--n2);color:var(--p);font:inherit;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chips button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid #ffffff2a;background:transparent;color:var(--p);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.chips button.on{background:var(--a);color:var(--n);border-color:var(--a)}
+.cnt{font-size:13px;color:var(--m);margin:10px 2px}
+.kart{background:var(--p);color:var(--n);border-radius:18px;padding:14px 16px;margin-bottom:10px;border-left:6px solid var(--sign);cursor:pointer;width:100%;text-align:left;font:inherit;display:block;border-top:0;border-right:0;border-bottom:0}
+.kart h3{margin:0;font-size:16px;font-weight:800;display:flex;justify-content:space-between;gap:10px}
+.kart h3 em{font-style:normal;white-space:nowrap}
+.kart .mt{font-size:12.5px;color:#5A6475;margin-top:2px}
+.kart .tg{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.kart .tg span{font-size:11px;padding:2px 8px;border-radius:99px;background:#fff;border:1px solid #DCD5C5}
+.kart .tg span.y{background:#FDF0D5;border-color:#F3D38E}
+.kart .db{height:5px;background:#e5e0d3;border-radius:5px;margin-top:8px;overflow:hidden}.kart .db i{display:block;height:100%;background:var(--a)}
+.kart.dolu{opacity:.55}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:14px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;background:var(--a);color:var(--n)}
+.btn.g{background:var(--n2);color:var(--p);border:1px solid #ffffff2a}
+.btn.ok{background:var(--ok);color:#fff}
+.btn:disabled{opacity:.5}
+.more{margin-top:6px}
+nav.tab{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:460px;background:#0B1424f2;backdrop-filter:blur(10px);border-top:1px solid #ffffff14;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:10}
+@media(min-width:600px){nav.tab{bottom:24px;border-radius:0 0 36px 36px}}
+nav.tab button{background:none;border:0;color:var(--m);font:inherit;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:56px;justify-content:center;cursor:pointer;border-radius:12px}
+nav.tab button svg{width:24px;height:24px}
+nav.tab button.on{color:var(--a)}
+.gf label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;margin-top:10px}.gf input{min-height:46px;border-radius:12px;border:1px solid #ffffff33;background:#0B1424;color:var(--p);font:inherit;font-size:16px;padding:0 12px}.gf .btn{margin-top:14px}
+.demo{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px;border-top:1px dashed #ffffff33;padding-top:12px}.demo span{font-size:13px;opacity:.75}.demo button{min-height:44px;border-radius:12px;border:1px solid #ffffff33;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer;text-align:left;padding:0 12px}
+.lnk{border:0;background:none;color:var(--a,#F5A524);font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:0}
+.dgm{margin-top:14px;background:var(--n3);border-radius:14px;padding:14px}.yl5{display:flex;gap:4px;margin:8px 0}.yl5 button{width:46px;height:46px;border:0;background:none;font-size:34px;color:#4A5A72;cursor:pointer;padding:0}.yl5 button.on{color:var(--a)}.dgm textarea{width:100%;min-height:60px;border-radius:12px;border:1px solid #ffffff33;background:#0B1424;color:var(--p);font:inherit;font-size:15px;padding:8px 10px}.dgm .btn{margin-top:10px}
+.sheet{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sh{background:var(--p);color:var(--n);width:100%;max-width:460px;border-radius:26px 26px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sh h3{margin:0;font-size:21px;font-weight:900}
+.sh .mt{color:#5A6475;font-size:14px;margin:4px 0 12px}
+.sh .x{float:right;width:44px;height:44px;border:0;background:#E9E2D2;border-radius:50%;font-size:22px;cursor:pointer;color:var(--n);margin:-6px -4px 0 8px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}
+.kv div{background:#fff;border:1px solid #DCD5C5;border-radius:12px;padding:8px 10px;font-size:11px;color:#5A6475}.kv b{display:block;font-size:16px;color:var(--n)}
+.qr{width:230px;height:230px;margin:8px auto 12px;background:#fff;border-radius:16px;padding:10px;border:1px solid #DCD5C5}
+.qr svg{width:100%;height:100%;display:block}
+.res{border-radius:18px;padding:22px 16px;color:#fff;text-align:center;margin-top:4px}
+.res.ok{background:var(--ok)}.res.red{background:var(--red)}
+.res b{display:block;font-size:24px;letter-spacing:1.5px;margin:6px 0}
+.res small{display:block;opacity:.85;margin-top:6px}
+.durak{list-style:none;margin:12px 0 0;padding:0;position:relative}
+.durak::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:3px;background:var(--n3)}
+.durak li{position:relative;padding:8px 0 10px 44px}
+.durak .d{position:absolute;left:3px;top:10px;width:27px;height:27px;border-radius:50%;background:var(--n2);border:3px solid var(--n3);display:grid;place-items:center;font-size:11px;font-weight:900}
+.durak li.m .d{border-color:var(--a);color:var(--a)}.durak li.n .d{border-color:#7FB3FF;color:#7FB3FF}
+.durak .tm{color:var(--a);font-weight:900;font-size:14px}
+.durak b{display:block;font-size:15px}
+.durak p{margin:2px 0 0;font-size:13px;color:var(--m)}
+.ozet{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.ozet div{background:var(--n2);border:1px solid #ffffff1a;border-radius:12px;padding:8px 10px;font-size:11px;color:var(--m)}.ozet b{display:block;font-size:16px;color:var(--p)}
+.msg{font-size:14px;font-weight:700;margin-top:10px}.msg.ok{color:#7EE2A8}.msg.red{color:#FDBA74}
+.hl{list-style:none;margin:0;padding:0}
+.hl li{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff12;font-size:14px}
+.hl li span{color:var(--m);font-size:12px;display:block}
+.big{background:var(--n2);border:1px solid #ffffff1a;border-radius:18px;padding:16px;margin-bottom:12px}
+.big span{font-size:13px;color:var(--m)}.big b{display:block;font-size:30px;font-weight:900;letter-spacing:-.8px}
+.empty{text-align:center;color:var(--m);padding:30px 10px}
+.not{font-size:12px;color:#7C8797;margin-top:14px;line-height:1.5}
+.sofl button{width:100%;text-align:left;background:#fff;border:1px solid #DCD5C5;border-radius:14px;padding:12px 14px;margin-bottom:8px;font:inherit;cursor:pointer;color:var(--n);min-height:56px}
+.sofl button b{display:block}
+select:disabled{opacity:.5}
+.sw{background:none;border:1px solid #ffffff2a;color:var(--a);border-radius:99px;min-height:40px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}
+.konum{background:none;border:1px dashed #ffffff40;color:var(--a);border-radius:12px;min-height:44px;width:100%;font:inherit;font-weight:700;margin-top:10px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="hrow"><img src="../img/logo.svg" alt=""><div class="brand">Nakil<span>Mola</span></div>
+      <button class="who" id="who"><span>Şoför</span><b id="whoad">–</b></button></div>
+    <div class="limitc"><div><span>Kalan günlük limit</span><div class="bar"><i id="lbar"></i></div></div><b id="lim">–</b></div>
+    <div class="mod" id="mod">…</div>
+  </header>
+  <main>
+    <section class="ekran" id="e-tesis">
+      <h2>Tesis bul</h2>
+      <div class="row"><div><label class="f" for="il">İl</label><select id="il"></select></div><div><label class="f" for="ilce">İlçe</label><select id="ilce"></select></div></div>
+      <button class="konum" id="konum">◎ Konumuma en yakın ili seç</button>
+      <div class="chips" id="turler"></div>
+      <div class="cnt" id="cnt"></div>
+      <div id="liste"></div>
+    </section>
+    <section class="ekran" id="e-sefer" hidden>
+      <h2>Sefer planla</h2>
+      <label class="f">Kalkış</label><div class="row"><select id="kalil" aria-label="Kalkış ili"></select><select id="kalilce" aria-label="Kalkış ilçesi"></select></div>
+      <div style="text-align:center;margin-top:8px"><button class="sw" id="sw" aria-label="Kalkış ve varışı değiştir">⇅ Yer değiştir</button></div>
+      <label class="f">Varış</label><div class="row"><select id="varil" aria-label="Varış ili"></select><select id="varilce" aria-label="Varış ilçesi"></select></div>
+      <div class="row"><div><label class="f" for="tar">Tarih</label><input type="date" id="tar"></div><div><label class="f" for="saat">Saat</label><input type="time" id="saat" value="06:00"></div></div>
+      <label class="f" for="arac">Araç</label><select id="arac"></select>
+      <div style="height:12px"></div><button class="btn" id="planla">Rotayı ve molaları planla</button>
+      <div id="plan"></div>
+    </section>
+    <section class="ekran" id="e-harcama" hidden>
+      <h2>Harcamalarım</h2>
+      <div id="harc"></div>
+    </section>
+    <section class="ekran" id="e-seferler" hidden>
+      <h2>Seferlerim</h2>
+      <div id="sefl"></div>
+    </section>
+  </main>
+  <nav class="tab" id="tab">
+    <button data-e="tesis" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>Tesis bul</button>
+    <button data-e="sefer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20c4-2 3-7 8-8s4-6 8-8"/><circle cx="4" cy="20" r="2"/><circle cx="20" cy="4" r="2"/></svg>Sefer</button>
+    <button data-e="harcama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v7h-7"/></svg>Harcamalar</button>
+    <button data-e="seferler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="7" width="13" height="10" rx="1.5"/><path d="M15 10h4l3 3v4h-7"/><circle cx="7" cy="18.5" r="1.8"/><circle cx="18" cy="18.5" r="1.8"/></svg>Seferlerim</button>
+  </nav>
+</div>
+<div class="sheet" id="sheet" hidden><div class="sh" id="sh" role="dialog" aria-modal="true"></div></div>
+<script src="../js/veri.js"></script><script src="../js/planlayici.js"></script><script src="../js/api.js" data-api="../api/"></script><script src="../js/qrcode.js"></script><script src="../js/ornek_tesisler.js"></script><script src="../js/ornek_rapor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

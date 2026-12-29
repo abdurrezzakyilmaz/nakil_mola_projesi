@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NakilMola – Nakliyat Firmaları İçin Konaklama ve Yeme-İçme Ağı</title>
+<meta name="claude:search" content="NakilMola tanıtım sitesi: tır ve kamyon şoförleri için rotadaki tır parkı, lokanta ve konaklama tesislerini gösteren mobil uygulama ve proje sayfası. Kullanıcı il, tesis türü ve imkânlara göre tesis filtreler, QR ile öde düğmesiyle günlük bütçe limiti kontrolünü dener. Gün batımında otoyol, mavi hizmet tabelası ve telefon ekranlarıyla otoyol temalı bir ürün sayfası.">
+<link rel="icon" href="img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--night:#0B1424;--navy:#0E1B2C;--navy2:#16263B;--road:#2A3B52;--amber:#F5A524;--amber2:#D9860B;--sign:#1652A8;--green:#0F7A43;--paper:#F4F1EA;--paper2:#EAE4D6;--ink:#141B27;--mut:#5A6475;--line:#DCD5C5;--ok:#1F7A4D}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:clip}
+a{color:inherit}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-1.2px;margin:6px 0 14px;font-weight:900}
+.kick{font-weight:700;font-size:14px;color:var(--amber2)}
+.lead{color:var(--mut);font-size:17px;max-width:680px;margin:0}
+section{padding:88px 0}
+.dark{background:var(--navy);color:var(--paper)}.dark .lead{color:#B9C2CF}.dark .kick{color:var(--amber)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{position:sticky;top:0;z-index:20;background:rgba(11,20,36,.86);backdrop-filter:blur(10px);color:var(--paper);border-bottom:1px solid #ffffff14}
+header.top .w{display:flex;align-items:center;gap:12px;height:64px}
+header.top img{width:36px;height:36px}
+.brand{font-weight:900;font-size:21px;letter-spacing:-.4px;text-decoration:none}.brand span{color:var(--amber)}
+header nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+header nav a{text-decoration:none;font-size:14px;font-weight:600;padding:9px 12px;border-radius:8px;opacity:.85}
+header nav a:hover{opacity:1;background:#ffffff12}
+header nav a.cta{background:var(--amber);color:var(--navy);opacity:1;margin-left:6px}
+@media(max-width:860px){header nav a:not(.cta){display:none}}
+</style>
+<header class="top"><div class="w">
+  <img src="img/logo.svg" alt=""><a class="brand" href="#ana">Nakil<span>Mola</span></a>
+  <nav><a href="mobil/" class="dis" title="Mobil uygulama">📱<span> Mobil uygulama</span></a></nav>
+</div>
+<div class="serit"><div class="w" id="serit" role="tablist" aria-label="Sayfalar"></div></div>
+<div class="yol" aria-hidden="true"><span id="yolf"></span><svg id="yolt" viewBox="0 0 34 18" width="34" height="18"><rect x="0" y="1" width="21" height="12" rx="2" fill="#1652A8"/><path d="M21 4h7l5 5v4H21z" fill="#0E3F86"/><rect x="23" y="5.5" width="4" height="3" fill="#CFE2F2"/><circle cx="7" cy="14.5" r="3" fill="#141B27"/><circle cx="27" cy="14.5" r="3" fill="#141B27"/><circle cx="7" cy="14.5" r="1.2" fill="#C9BFA8"/><circle cx="27" cy="14.5" r="1.2" fill="#C9BFA8"/></svg></div>
+</header>
+
+<style>
+.hero{position:relative;background:#13182D;color:#fff;overflow:hidden}
+.scn{position:relative;margin-top:-10px}.scn::before{content:"";position:absolute;left:0;right:0;top:0;height:45%;background:linear-gradient(#13182D,#13182D00);z-index:1;pointer-events:none}
+.hero svg.scene{display:block;width:100%;height:clamp(320px,42vw,600px)}
+.hero .w{position:relative;z-index:2;padding-top:48px;display:flex;flex-direction:column}
+.sign{align-self:flex-start;background:var(--sign);border:6px solid #fff;outline:5px solid var(--sign);border-radius:26px;padding:24px 30px 26px;max-width:760px;box-shadow:0 30px 60px #0008;animation:drop .9s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes drop{from{transform:translateY(-40px);opacity:0}}
+.sign .row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.sign .km{font-size:13px;font-weight:700;opacity:.85;text-align:right}.sign .km b{display:block;font-size:44px;line-height:1;letter-spacing:-1.5px;font-weight:900;opacity:1}
+.sign h1{margin:0;font-size:clamp(40px,6.5vw,76px);line-height:1;letter-spacing:-2.5px;font-weight:900}
+.sign p{margin:10px 0 0;font-size:18px;font-weight:600;opacity:.92}
+.icons{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.ic{border:3px solid #fff;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.3px}
+.ic svg{width:24px;height:24px}
+.ic.w2{background:#fff;color:var(--sign)}
+.hero .slog{margin-top:26px;max-width:560px;font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.3;text-shadow:0 2px 14px #0009}
+.hero .slog em{font-style:normal;color:#FFC45C}
+.hero .btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:800;text-decoration:none;font-size:15px;border:0;cursor:pointer;min-height:44px}
+.btn.a{background:var(--amber);color:var(--navy)}.btn.g{background:#0B1424aa;border:1.5px solid #ffffff55;color:#fff;backdrop-filter:blur(4px)}
+.dist{position:absolute;right:4%;bottom:clamp(120px,17vw,250px);z-index:2;background:var(--green);border:4px solid #fff;outline:3px solid var(--green);border-radius:12px;padding:10px 16px;font-weight:800;font-size:17px;line-height:1.6;min-width:190px;box-shadow:0 16px 30px #0008}
+.dist div{display:flex;justify-content:space-between;gap:20px}
+@media(max-width:900px){.dist{display:none}}
+</style>
+<main id="sayfalar" aria-label="NakilMola sayfaları">
+<div class="sayfa" id="ana" data-ad="Ana sayfa">
+<div class="hero">
+  <div class="w">
+    <div class="sign">
+      <div class="row"><div><h1>NakilMola</h1><p>Tır parkı · Dinlenme · Yeme-içme ağı</p></div><div class="km">SONRAKİ TESİS<b>2 km →</b></div></div>
+      <div class="icons">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="#fff"><text x="0" y="20" font-family="Inter" font-weight="900" font-size="22">P</text></svg>TIR PARKI</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M7 2v7M4 2v5a3 3 0 0 0 6 0V2M7 12v10M17 22V2c-3 1.5-4 6-4 10h4"/></svg>YEMEK</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="#fff"><rect x="1" y="4" width="2.5" height="16"/><rect x="3" y="12" width="20" height="4"/><rect x="20.5" y="9" width="2.5" height="11"/><circle cx="7.5" cy="9" r="2.6"/><rect x="11" y="7.5" width="10" height="4" rx="1.5"/></svg>KONAKLAMA</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 22V6a3 3 0 0 1 3-3h5a3 3 0 0 1 3 3v2"/><path d="M11 10h9l-4.5-3z" fill="#fff"/><path d="M13 13l-1 3M16 13v3M19 13l1 3"/></svg>DUŞ</span>
+        <span class="ic w2"><svg viewBox="0 0 24 24" fill="#1652A8"><rect x="1" y="1" width="9" height="9"/><rect x="14" y="1" width="9" height="9"/><rect x="1" y="14" width="9" height="9"/><rect x="3.5" y="3.5" width="4" height="4" fill="#fff"/><rect x="16.5" y="3.5" width="4" height="4" fill="#fff"/><rect x="3.5" y="16.5" width="4" height="4" fill="#fff"/><rect x="14" y="14" width="4" height="4"/><rect x="19" y="18" width="4" height="5"/></svg>QR ÖDEME</span>
+      </div>
+    </div>
+    <p class="slog">Yolda <em>güvenli mola</em>, firmada <em>şeffaf harcama</em>. Şoför rotadaki tesisi bulur, QR ile öder; firma tüm molaları tek panelden görür.</p>
+    <div class="btns"><a class="btn a" href="#demo">Rotada tesis bul</a><a class="btn g" href="#sefer">Sefer planla</a></div>
+  </div>
+  <div class="scn"><svg class="scene" preserveAspectRatio="xMidYMax slice" viewBox="0 560 1123 540">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FBDE8"/><stop offset=".5" stop-color="#CFE2F2"/><stop offset=".66" stop-color="#F8E6C8"/><stop offset=".78" stop-color="#F9C57A"/><stop offset=".88" stop-color="#F5A524"/></linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE7A8"/><stop offset=".5" stop-color="#FFC45C"/><stop offset="1" stop-color="#F5A52400"/></radialGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2633"/><stop offset="1" stop-color="#14161D"/></linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD27A" stop-opacity=".9"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1123" height="1100" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".7"><circle cx="90" cy="150" r="1.6"/><circle cx="240" cy="90" r="1.2"/><circle cx="420" cy="140" r="1.4"/><circle cx="700" cy="70" r="1.3"/><circle cx="880" cy="130" r="1.7"/><circle cx="1040" cy="200" r="1.2"/><circle cx="160" cy="320" r="1.1"/><circle cx="1000" cy="330" r="1.3"/></g>
+  <circle cx="561" cy="880" r="230" fill="url(#sun)"/>
+  <!-- hills -->
+  <path d="M0 860 C 150 800, 260 830, 380 812 C 480 798, 520 840, 561 842 C 640 846, 720 790, 860 800 C 980 808, 1060 840, 1123 830 L1123 1100 L0 1100Z" fill="#7C86A8"/>
+  <path d="M0 900 C 200 860, 360 890, 561 872 C 760 856, 920 890, 1123 870 L1123 1100 L0 1100Z" fill="#535C7E"/>
+  <!-- REST STOP (mola noktası) -->
+  <defs>
+    <filter id="neon" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEBB5"/><stop offset="1" stop-color="#F2A43A"/></linearGradient>
+    <linearGradient id="plaza" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3347"/><stop offset="1" stop-color="#1E1B27"/></linearGradient>
+    <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></linearGradient>
+    <radialGradient id="spill" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#FFC45C" stop-opacity=".55"/><stop offset="1" stop-color="#FFC45C" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- plaza -->
+  <path d="M0 902 L430 902 L180 1022 L0 1022 Z" fill="url(#plaza)"/>
+  <clipPath id="pz"><path d="M0 902 L430 902 L180 1022 L0 1022 Z"/></clipPath><ellipse cx="230" cy="905" rx="300" ry="100" fill="url(#spill)" clip-path="url(#pz)"/>
+  <g stroke="#E9E4D8" stroke-width="2" opacity=".45"><line x1="300" y1="925" x2="270" y2="945"/><line x1="340" y1="925" x2="310" y2="945"/><line x1="380" y1="925" x2="350" y2="945"/><line x1="0" y1="1016" x2="200" y2="1016"/></g>
+  <!-- building (scaled) -->
+  <g transform="translate(-35 -317.1) scale(1.35)">
+  <rect x="56" y="776" width="284" height="12" rx="2" fill="#2E2742"/>
+  <rect x="62" y="788" width="268" height="30" fill="#0B1220"/>
+  <rect x="62" y="816" width="268" height="2" fill="#F5A524" opacity=".7"/>
+  <image href="img/logo.svg" x="68" y="791" width="24" height="24"/>
+  <text x="172" y="810" text-anchor="middle" font-family="Inter" font-weight="900" font-size="17" fill="#FFC45C" letter-spacing="2" filter="url(#neon)">MOLA NOKTASI</text>
+  <rect x="66" y="818" width="260" height="88" fill="#1C1829"/>
+  <rect x="76" y="828" width="124" height="66" fill="url(#win)"/>
+  <g fill="#6B3E12" opacity=".55">
+    <rect x="84" y="872" width="28" height="5"/><rect x="96" y="877" width="4" height="17"/>
+    <circle cx="90" cy="860" r="4.5"/><rect x="86" y="864" width="9" height="10" rx="3"/><circle cx="106" cy="861" r="4.2"/><rect x="102" y="865" width="9" height="9" rx="3"/>
+    <rect x="132" y="872" width="28" height="5"/><rect x="144" y="877" width="4" height="17"/>
+    <circle cx="138" cy="859" r="4.5"/><rect x="134" y="863" width="9" height="11" rx="3"/>
+    <rect x="170" y="866" width="28" height="28"/><rect x="168" y="862" width="32" height="5"/>
+    <rect x="166" y="836" width="32" height="12" rx="2" fill="#8A5A20"/>
+  </g>
+  <g stroke="#1C1829" stroke-width="2.5"><line x1="117" y1="828" x2="117" y2="894"/><line x1="158" y1="828" x2="158" y2="894"/><line x1="76" y1="850" x2="200" y2="850"/></g>
+  <rect x="210" y="832" width="34" height="74" fill="#FFF1C8"/>
+  <line x1="227" y1="832" x2="227" y2="906" stroke="#E0C98A" stroke-width="2"/>
+  <rect x="206" y="824" width="42" height="6" fill="#F5A524"/>
+  <text x="227" y="845" text-anchor="middle" font-family="Inter" font-weight="800" font-size="6" fill="#8A5A20">GİRİŞ</text>
+  <rect x="296" y="832" width="24" height="30" fill="url(#win)"/>
+  <rect x="296" y="868" width="24" height="10" rx="2" fill="#1652A8"/><text x="308" y="875.5" text-anchor="middle" font-family="Inter" font-weight="900" font-size="6" fill="#fff">WC · DUŞ</text>
+  <g fill="#FFF3D0"><circle cx="96" cy="821" r="1.6"/><circle cx="138" cy="821" r="1.6"/><circle cx="180" cy="821" r="1.6"/><circle cx="227" cy="821" r="1.6"/><circle cx="308" cy="821" r="1.6"/></g>
+  </g>
+  <path d="M40 906 L425 906 L415 925 L20 925 Z" fill="#FFC45C" opacity=".12"/>
+  <!-- pylon sign (scaled) -->
+  <g transform="translate(6 -226.25) scale(1.25)">
+  <rect x="24" y="760" width="10" height="145" fill="#2A2633"/>
+  <g>
+    <rect x="2" y="636" width="54" height="130" rx="6" fill="#0E1B2C" stroke="#F4F1EA" stroke-width="2.5"/>
+    <image href="img/logo.svg" x="9" y="643" width="40" height="40"/>
+    <text x="29" y="696" text-anchor="middle" font-family="Inter" font-weight="900" font-size="9" fill="#F5A524" filter="url(#neon)">7/24 AÇIK</text>
+    <g fill="#F4F1EA" font-family="Inter" font-weight="900" text-anchor="middle">
+      <rect x="9" y="703" width="40" height="17" rx="3" fill="#1652A8"/><text x="29" y="716" font-size="12">P · TIR</text>
+      <rect x="9" y="723" width="40" height="17" rx="3" fill="#1652A8"/><text x="29" y="736" font-size="10">YEMEK</text>
+      <rect x="9" y="743" width="40" height="17" rx="3" fill="#1652A8"/><text x="29" y="756" font-size="10">OTEL</text>
+    </g>
+  </g>
+  </g>
+  <!-- trees right -->
+  <g fill="#120F1C"><path d="M900 870 l22 -70 l22 70z"/><path d="M940 875 l28 -95 l28 95z"/><path d="M990 872 l20 -60 l20 60z"/><path d="M1040 878 l26 -85 l26 85z"/></g>
+  <!-- road perspective -->
+  <path d="M520 860 L602 860 L1123 1100 L0 1100 Z" fill="url(#road)"/>
+  <path d="M520 860 L0 1100" stroke="#F4F1EA" stroke-width="4" opacity=".6"/>
+  <path d="M602 860 L1123 1100" stroke="#F4F1EA" stroke-width="4" opacity=".6"/>
+  <g fill="#F5A524"><path d="M558 866 L564 866 L566 880 L556 880Z"/><path d="M553 900 L569 900 L573 930 L549 930Z"/><path d="M545 970 L577 970 L584 1020 L538 1020Z"/><path d="M533 1065 L589 1065 L596 1100 L526 1100Z"/></g>
+  <!-- reflector posts -->
+  <g fill="#E9E4D8"><rect x="637" y="884" width="3" height="10"/><rect x="690" y="905" width="4" height="15"/><rect x="790" y="950" width="6" height="24"/><rect x="950" y="1022" width="9" height="36"/>
+    <rect x="474" y="884" width="3" height="10"/><rect x="410" y="910" width="4" height="15"/><rect x="300" y="960" width="6" height="24"/></g>
+  <g fill="#F5A524"><rect x="637" y="884" width="3" height="3"/><rect x="690" y="905" width="4" height="4"/><rect x="790" y="950" width="6" height="6"/><rect x="950" y="1022" width="9" height="9"/><rect x="474" y="884" width="3" height="3"/><rect x="410" y="910" width="4" height="4"/><rect x="300" y="960" width="6" height="6"/></g>
+  <!-- km post right shoulder -->
+  <g transform="translate(1012 905) scale(.85)">
+    <rect x="0" y="0" width="64" height="120" rx="30" fill="#F4F1EA"/>
+    <path d="M0 30 a32 30 0 0 1 64 0 v6 h-64z" fill="#F5A524"/>
+    <text x="32" y="64" text-anchor="middle" font-family="Inter" font-weight="800" font-size="13" fill="#0E1B2C">KM</text>
+    <text x="32" y="92" text-anchor="middle" font-family="Inter" font-weight="900" font-size="25" fill="#0E1B2C">247</text>
+    <rect x="0" y="104" width="64" height="16" fill="#0E1B2C" opacity=".15"/>
+  </g>
+  <!-- parked side-view truck at rest stop -->
+  <g transform="translate(18 942) scale(1.12)">
+    <ellipse cx="128" cy="62" rx="140" ry="8" fill="#000" opacity=".35"/>
+    <rect x="0" y="0" width="190" height="50" rx="3" fill="#E9E4D8"/>
+    <rect x="0" y="40" width="190" height="10" fill="#C9C2B2"/>
+    <text x="95" y="31" text-anchor="middle" font-family="Inter" font-weight="900" font-size="22" fill="#0E1B2C">Nakil<tspan fill="#D9860B">Mola</tspan></text>
+    <rect x="186" y="50" width="20" height="5" fill="#2A2633"/>
+    <path d="M200 10 h30 q14 0 18 14 l6 20 v12 h-54z" fill="#1652A8"/>
+    <path d="M208 16 h20 q9 0 12 10 l3 10 h-35z" fill="#9EC3F0"/>
+    <path d="M255 49 L320 36 L320 64 Z" fill="url(#cone)" opacity=".7"/><rect x="249" y="45" width="7" height="7" rx="1" fill="#FFF3D0" filter="url(#neon)"/>
+    <g fill="#111"><circle cx="30" cy="56" r="9"/><circle cx="52" cy="56" r="9"/><circle cx="150" cy="56" r="9"/><circle cx="215" cy="56" r="9"/><circle cx="240" cy="56" r="9"/></g>
+    <g fill="#777"><circle cx="30" cy="56" r="3.5"/><circle cx="52" cy="56" r="3.5"/><circle cx="150" cy="56" r="3.5"/><circle cx="215" cy="56" r="3.5"/><circle cx="240" cy="56" r="3.5"/></g>
+  </g>
+  <!-- headlight beams of main truck on road -->
+  <!-- main truck rear view -->
+  <g transform="translate(604 828) scale(1.28)">
+    <ellipse cx="60" cy="132" rx="72" ry="7" fill="#000" opacity=".45"/>
+    <rect x="-3" y="-4" width="126" height="10" rx="3" fill="#D8D2C4"/>
+    <rect x="0" y="0" width="120" height="104" rx="4" fill="#ECE7DB"/>
+    <g stroke="#B9B2A3" stroke-width="1.6" fill="none"><rect x="3" y="3" width="114" height="98" rx="3"/><line x1="60" y1="3" x2="60" y2="101"/><line x1="30" y1="8" x2="30" y2="96"/><line x1="90" y1="8" x2="90" y2="96"/></g>
+    <g fill="#9A9384"><rect x="4" y="18" width="5" height="10" rx="1"/><rect x="4" y="76" width="5" height="10" rx="1"/><rect x="111" y="18" width="5" height="10" rx="1"/><rect x="111" y="76" width="5" height="10" rx="1"/><rect x="55" y="44" width="10" height="3"/><rect x="55" y="58" width="10" height="3"/></g>
+    <rect x="18" y="24" width="84" height="28" rx="4" fill="#0E1B2C"/>
+    <text x="60" y="44" text-anchor="middle" font-family="Inter" font-weight="900" font-size="16" fill="#F4F1EA">Nakil<tspan fill="#F5A524">Mola</tspan></text>
+    <rect x="2" y="104" width="116" height="12" fill="#2A2633"/>
+    <g fill="#F5A524"><rect x="2" y="104" width="8" height="12"/><rect x="18" y="104" width="8" height="12"/><rect x="94" y="104" width="8" height="12"/><rect x="110" y="104" width="8" height="12"/></g>
+    <circle cx="14" cy="96" r="9" fill="#FF4A3A" opacity=".35"/><circle cx="106" cy="96" r="9" fill="#FF4A3A" opacity=".35"/>
+    <rect x="7" y="92" width="16" height="7" rx="2" fill="#FF4A3A"/><rect x="97" y="92" width="16" height="7" rx="2" fill="#FF4A3A"/>
+    <rect x="42" y="106" width="36" height="9" rx="1.5" fill="#fff"/><rect x="42" y="106" width="5" height="9" fill="#1652A8"/>
+    <text x="62" y="113.5" text-anchor="middle" font-family="Inter" font-weight="800" font-size="5.6" fill="#111">60 NM 254</text>
+    <rect x="8" y="116" width="16" height="16" fill="#111"/><rect x="96" y="116" width="16" height="16" fill="#111"/>
+    <rect x="26" y="116" width="14" height="14" fill="#111"/><rect x="80" y="116" width="14" height="14" fill="#111"/>
+  </g>
+</svg></div>
+  <div class="dist"><div><span>Niksar</span><span>42</span></div><div><span>Çankırı</span><span>268</span></div><div><span>Gaziantep</span><span>612</span></div></div>
+</div>
+
+<style>
+.stats{background:var(--amber);color:var(--navy)}
+.stats .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.stats div.s{padding:24px 18px;border-left:2px solid #0E1B2C22}
+.stats div.s:first-child{border-left:0}
+.stats b{display:block;font-size:clamp(26px,3vw,36px);font-weight:900;letter-spacing:-1px;line-height:1.1}
+.stats span{font-size:14px;font-weight:600}
+@media(max-width:700px){.stats .w{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div.s:nth-child(3){border-left:0}}
+</style>
+<div class="stats"><div class="w">
+  <div class="s"><b>3</b><span>kullanıcı türü: şoför, firma, tesis</span></div>
+  <div class="s"><b>10</b><span>ilişkili tablo, MySQL</span></div>
+  <div class="s"><b>QR</b><span>kod ile limitli ödeme</span></div>
+  <div class="s"><b>2.327</b><span>tesis · 81 il, 900'e yakın ilçe</span></div>
+</div></div>
+
+<style>
+.prob{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:34px}
+.pc{background:var(--navy2);border:1px solid #ffffff1a;border-radius:20px;padding:28px;position:relative;overflow:hidden}
+.pc h3{margin:0 0 8px;font-size:24px;font-weight:900}
+.pc p{margin:0;color:#C9D0DA}
+.pc .big{position:absolute;right:18px;top:6px;font-size:110px;font-weight:900;color:var(--amber);opacity:.16;line-height:1}
+@media(max-width:760px){.prob{grid-template-columns:1fr}}
+</style>
+<section class="dark" id="sorun"><div class="w">
+  <div class="kick">Problem</div>
+  <h2>Uzun yolda iki taraf da kör gidiyor</h2>
+  <p class="lead">Şoför nerede güvenle duracağını bilmiyor; firma yol harcamalarını ve zorunlu mola sürelerini denetleyemiyor.</p>
+  <div class="prob">
+    <div class="pc"><span class="big">?</span><h3>Şoför için</h3><p>Ağır vasıtaya uygun güvenli park, temiz konaklama ve sıcak yemek bulmak zor. Bilgi telefonla, ağızdan ağıza dolaşıyor; yorgun sürüş riski artıyor.</p></div>
+    <div class="pc"><span class="big">₺</span><h3>Firma için</h3><p>Fiş ve fatura takibi kâğıt üzerinde. Harcırahın nereye gittiği ve molaların yasal sürelere uyup uymadığı görülemiyor.</p></div>
+  </div>
+</div></section>
+
+<style>
+#uygulama{background:radial-gradient(900px 500px at 50% 70%,#1B3456 0%,#0B1424 70%);color:var(--paper);overflow:hidden}
+#uygulama .kick{color:var(--amber)}#uygulama .lead{color:#B9C2CF}
+.phones{display:flex;justify-content:center;align-items:flex-end;gap:28px;margin-top:50px;flex-wrap:wrap}
+.ph{width:290px;flex:none;border-radius:42px;background:#04080E;border:3px solid #2A3B52;padding:13px;box-shadow:0 40px 70px #000b;position:relative}
+.ph:nth-child(1){transform:rotate(-4deg) translateY(10px)}.ph:nth-child(3){transform:rotate(4deg) translateY(10px)}
+.ph:nth-child(2){width:310px}
+.ph .scr{height:580px;border-radius:30px;background:var(--paper);overflow:hidden;color:var(--navy);position:relative}
+.ph .notch{position:absolute;left:50%;top:9px;width:86px;height:22px;border-radius:12px;background:#04080E;transform:translateX(-50%);z-index:3}
+.pt{background:var(--navy);color:var(--paper);padding:40px 18px 14px}.pt b{font-size:18px}.pt div{font-size:12px;opacity:.75}
+.it{margin:9px 11px 0;background:#fff;border-radius:13px;padding:10px 12px;border:1px solid #e5e0d3;font-size:11.5px;color:var(--mut)}
+.it b{display:block;font-size:14px;color:var(--navy)}.it em{float:right;font-style:normal;font-weight:800;font-size:14px;color:var(--navy)}
+.ch{display:inline-block;font-size:10px;background:#FDF0D5;border:1px solid #F3D38E;border-radius:99px;padding:1px 7px;margin:5px 4px 0 0;color:var(--navy)}
+.mb{height:5px;border-radius:5px;background:#eee;margin-top:6px}.mb i{display:block;height:100%;border-radius:5px;background:var(--amber)}
+.okc{position:absolute;left:16px;right:16px;top:120px;bottom:90px;background:var(--ok);border-radius:24px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.okc b{font-size:24px;letter-spacing:1.5px;margin-top:10px}
+.kp{display:flex;gap:7px;margin:11px 11px 0}.kp div{flex:1;background:#fff;border:1px solid #e5e0d3;border-radius:11px;padding:8px 10px;font-size:10px;color:var(--mut)}.kp b{display:block;font-size:16px;color:var(--navy)}
+.cht{display:flex;align-items:flex-end;gap:8px;height:130px;margin:12px 13px 0;border-bottom:1.5px solid #d8d2c4}.cht i{flex:1;background:var(--navy);border-radius:5px 5px 0 0}
+.rw{display:flex;justify-content:space-between;font-size:11px;padding:7px 0;border-bottom:1px dashed #e2dccd}
+.pcap{text-align:center;margin-top:16px;font-weight:800;font-size:17px;color:var(--paper)}.pcap span{display:block;font-weight:500;font-size:14px;color:#B9C2CF}
+@media(max-width:1000px){.ph:nth-child(n){transform:none}}
+</style>
+</div>
+<div class="sayfa" id="p-uygulama" data-ad="Uygulama">
+<section id="uygulama"><div class="w">
+  <div class="kick">Mobil uygulama</div>
+  <h2>Cebinizdeki mola rehberi</h2>
+  <p class="lead">Şoför, telefona kurulabilen NakilMola uygulamasını kullanır (sitedeki <a href="mobil/" style="color:#F5A524">Mobil</a> bağlantısı); firma web panelinden yönetir. Üç ana ekran:</p>
+  <div class="phones">
+    <div><div class="ph"><div class="notch"></div><div class="scr">
+      <div class="pt"><b>Ankara → Samsun</b><div>Ağır vasıtaya uygun · 4 tesis</div></div>
+      <div class="it"><em>250 ₺</em><b>Kırıkkale Tır Parkı</b>Otopark · ★ 4.4 · 23 boş<br><span class="ch">Güvenlikli</span><span class="ch">Duş</span><div class="mb"><i style="width:71%"></i></div></div>
+      <div class="it"><em>280 ₺</em><b>Sungurlu Lokantası</b>Yeme-İçme · ★ 4.6 · 9 boş<br><span class="ch">Ev yemeği</span><span class="ch">7/24</span><div class="mb"><i style="width:78%"></i></div></div>
+      <div class="it"><em>900 ₺</em><b>Çorum Çevreyolu Motel</b>Konaklama · ★ 4.0 · 4 boş<br><span class="ch">Tır parkı</span><div class="mb"><i style="width:87%"></i></div></div>
+      <div class="it"><em>1.250 ₺</em><b>Havza Konukevi</b>Konaklama · ★ 4.7 · 6 boş<br><span class="ch">Kaplıca</span><div class="mb"><i style="width:75%"></i></div></div>
+    </div></div><div class="pcap">Rotada tesis bul<span>Boş yer, puan ve fiyatla</span></div></div>
+    <div><div class="ph"><div class="notch"></div><div class="scr" style="background:var(--navy)">
+      <svg viewBox="0 0 284 580" style="position:absolute;inset:0;width:100%;height:100%"><defs><pattern id="gp" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#16263B"/></pattern></defs><rect width="284" height="580" fill="url(#gp)"/><path d="M30 560 C 80 480, 50 430, 120 400 S 210 350, 185 280 S 220 150, 260 100" fill="none" stroke="#1E3048" stroke-width="20" stroke-linecap="round"/><path d="M30 560 C 80 480, 50 430, 120 400 S 210 350, 185 280 S 220 150, 260 100" fill="none" stroke="#F5A524" stroke-width="4"/></svg>
+      <div style="position:absolute;left:14px;right:14px;top:40px;background:var(--paper);border-radius:13px;padding:10px 13px;font-size:12px"><b style="font-size:14px">Sungurlu Şoförler Lokantası</b><br>Ödeme · 280 ₺</div>
+      <div class="okc"><svg viewBox="0 0 100 100" width="96" height="96"><circle cx="50" cy="50" r="45" fill="none" stroke="#fff" stroke-width="6"/><path d="M28 52 L44 67 L73 36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>ONAYLANDI</b><div style="font-size:13px;opacity:.85;margin-top:6px">QR kod doğrulandı</div><div style="margin-top:16px;background:#ffffff22;border-radius:11px;padding:8px 14px;font-size:12px">Kalan günlük limit<br><b style="font-size:20px;letter-spacing:0">1.220 ₺</b></div></div>
+      <div style="position:absolute;left:14px;right:14px;bottom:22px;background:var(--amber);border-radius:13px;padding:12px;text-align:center;font-weight:800;font-size:14px">Rotaya dön</div>
+    </div></div><div class="pcap">QR ile öde<span>Bütçe limiti anında kontrol edilir</span></div></div>
+    <div><div class="ph"><div class="notch"></div><div class="scr">
+      <div class="pt"><b>Firma paneli</b><div>Yıldız Nakliyat · Aralık</div></div>
+      <div class="kp"><div>Harcama<b>48.650 ₺</b></div><div>Limit aşımı<b style="color:var(--ok)">0</b></div></div>
+      <div class="cht"><i style="height:42%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:66%"></i><i style="height:74%"></i><i style="height:92%;background:var(--amber)"></i></div>
+      <div style="margin:8px 13px 0"><div class="rw"><span>Ahmet Kaya · Lokanta</span><b>280 ₺</b></div><div class="rw"><span>Ahmet Kaya · Motel</span><b>900 ₺</b></div><div class="rw"><span>Hasan Çelik · Otopark</span><b>350 ₺</b></div><div class="rw"><span>Mehmet Demir · Lokanta</span><b>240 ₺</b></div></div>
+    </div></div><div class="pcap">Firma paneli<span>Tüm molalar ve harcamalar tek ekranda</span></div></div>
+  </div>
+</div></section>
+
+<style>
+.road{position:relative;margin-top:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.road::before{content:"";position:absolute;left:0;right:0;top:27px;height:14px;background:var(--road);border-radius:9px}
+.road::after{content:"";position:absolute;left:10px;right:10px;top:33px;height:2px;background:repeating-linear-gradient(90deg,var(--amber) 0 16px,transparent 16px 28px)}
+.st{position:relative;z-index:1}
+.st .kmp{width:56px;height:68px;border-radius:28px 28px 6px 6px;background:#fff;border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:7px;font-weight:900;font-size:17px;line-height:1;overflow:hidden;position:relative;box-shadow:0 6px 14px #0001}
+.st .kmp::before{content:"";position:absolute;top:0;left:0;right:0;height:18px;background:var(--amber)}
+.st .kmp small{font-size:9px;color:var(--mut);margin-bottom:3px}
+.st h3{margin:16px 0 6px;font-size:20px;font-weight:900}
+.st p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:860px){.road{grid-template-columns:1fr 1fr;row-gap:30px}.road::before,.road::after{display:none}}
+</style>
+<section id="nasil"><div class="w">
+  <div class="kick">Nasıl çalışır</div>
+  <h2>Dört adımda güvenli mola</h2>
+  <p class="lead">Ankara'dan Samsun'a 410 km'lik örnek bir sefer üzerinden:</p>
+  <div class="road">
+    <div class="st"><div class="kmp"><small>KM</small>0</div><h3>Rotanı gir</h3><p>Şoför kalkış ve varışı seçer; güzergâhtaki onaylı tesisler listelenir.</p></div>
+    <div class="st"><div class="kmp"><small>KM</small>205</div><h3>Tesisi seç</h3><p>Ağır vasıta otoparkı, duş, sıcak yemek, boş yer ve puana göre filtreler, rezervasyon yapar.</p></div>
+    <div class="st"><div class="kmp"><small>KM</small>247</div><h3>QR ile öde</h3><p>Tesiste QR kod okutulur; firmanın günlük limiti uygunsa harcama onaylanır.</p></div>
+    <div class="st"><div class="kmp"><small>KM</small>410</div><h3>Rapor hazır</h3><p>Firma yöneticisi mola sürelerini ve tüm harcamaları panelden görür.</p></div>
+  </div>
+</div></section>
+
+<style>
+#demo{background:var(--paper2)}
+.demo{display:grid;grid-template-columns:310px minmax(0,1fr);gap:22px;margin-top:30px}
+.panel{background:var(--navy);color:var(--paper);border-radius:20px;padding:22px;align-self:start;position:sticky;top:84px}
+.panel label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px;color:#B9C2CF}
+.panel select,.panel input[type=number]{width:100%;padding:11px;border:1px solid #ffffff2a;border-radius:10px;font:inherit;font-size:16px;background:var(--navy2);color:var(--paper);min-height:44px}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;margin-top:12px}
+.chk input{width:20px;height:20px;accent-color:var(--amber)}
+.chk label{margin:0!important;color:var(--paper)!important;font-weight:500!important}
+.limit{margin-top:18px;padding:14px;border-radius:12px;background:var(--amber);color:var(--navy);font-size:14px;font-weight:600}
+.limit b{font-size:24px;font-weight:900;display:block}
+.list{display:grid;gap:12px}
+.t{background:#fff;border:1px solid var(--line);border-left:6px solid var(--sign);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;transition:transform .15s}
+.t:hover{transform:translateY(-2px);box-shadow:0 10px 24px #0000000f}
+.t h4{margin:0;font-size:18px;font-weight:800}
+.t .meta{font-size:13px;color:var(--mut);margin-top:3px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.tag{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--paper);border:1px solid var(--line)}
+.tag.y{background:#FDF0D5;border-color:#F3D38E}
+.bar{height:7px;border-radius:9px;background:#eee;margin-top:10px;overflow:hidden;max-width:280px}.bar i{display:block;height:100%;background:var(--amber)}
+.t .r{text-align:right}.t .r b{font-size:21px;font-weight:900;display:block}
+.t button{margin-top:8px;padding:11px 16px;border-radius:10px;border:0;background:var(--navy);color:#fff;font-weight:800;cursor:pointer;min-height:44px;font-size:14px}
+.t button:hover{background:var(--sign)}
+.t button:disabled{background:#aab;cursor:not-allowed}
+.cnt{font-size:15px;color:var(--mut);padding:2px 4px}.cnt b{color:var(--ink);font-size:18px}
+.more{padding:14px;border-radius:14px;border:2px dashed var(--line);background:#fff;font:inherit;font-weight:800;color:var(--sign);cursor:pointer;min-height:48px}.more:hover{border-color:var(--sign)}
+.mod{display:inline-block;margin-left:8px;font-size:12px;padding:3px 10px;border-radius:99px;background:#E9E2D2;color:var(--mut);font-weight:700;vertical-align:middle}
+.mod::before{content:"● ";color:#B0A792}.mod.on{background:#DDF1E5;color:#1F7A4D}.mod.on::before{color:#1F7A4D}
+#sefer .mod,#panel .mod{background:#ffffff14;color:#B9C2CF}#sefer .mod.on,#panel .mod.on{background:#1F7A4D33;color:#7EE2A8}
+.panel input[type=search]{width:100%;padding:11px;border:1px solid #ffffff2a;border-radius:10px;font:inherit;font-size:16px;background:var(--navy2);color:var(--paper);min-height:44px}
+.panel select:disabled{opacity:.5}
+.limit span{display:block;font-size:13px}
+.qrm{position:fixed;inset:0;background:#0B1424cc;z-index:50;display:grid;place-items:center;padding:16px}
+.qrm[hidden]{display:none}
+.qrk{background:var(--paper);color:var(--ink);border-radius:22px;padding:26px;width:min(440px,100%);position:relative;text-align:center;box-shadow:0 30px 80px #000a}
+.qrk h3{margin:4px 0 6px;font-size:22px;font-weight:900}
+.qrk p{margin:0 0 12px;color:var(--mut);font-size:14px}
+.qrk .x{position:absolute;right:12px;top:10px;width:44px;height:44px;border:0;background:none;font-size:28px;cursor:pointer;color:var(--mut)}
+.qrkod{width:220px;height:220px;margin:6px auto 10px;background:#fff;border-radius:14px;padding:8px;border:1px solid var(--line)}
+.qrkod svg{width:100%;height:100%;display:block}
+.sonuc{border-radius:16px;padding:22px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px}
+.sonuc.ok{background:#1F7A4D}.sonuc.red{background:#B4411B}
+.sonuc b{font-size:24px;letter-spacing:1.5px}.sonuc small{opacity:.85}
+.empty{padding:30px;text-align:center;color:var(--mut);background:#fff;border-radius:16px;border:1px dashed var(--line)}
+.toast{visibility:hidden;opacity:0;position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(160px);background:var(--navy);color:#fff;padding:16px 20px;border-radius:14px;display:flex;gap:16px;align-items:center;transition:.35s;max-width:min(560px,92vw);box-shadow:0 14px 34px #0005;z-index:30}
+.toast.on{visibility:visible;opacity:1;transform:translateX(-50%) translateY(0)}
+.toast canvas{background:#fff;border-radius:6px;padding:4px;flex:none}
+@media(max-width:860px){.demo{grid-template-columns:1fr}.panel{position:static}.t{grid-template-columns:1fr}.t .r{text-align:left}}
+</style>
+</div>
+<div class="sayfa" id="p-demo" data-ad="Tesis bul">
+<section id="demo"><div class="w">
+  <div class="kick">Tesis bul · QR ile öde <span class="mod">…</span></div>
+  <h2>Rotada tesis bul</h2>
+  <p class="lead">81 il ve 900'e yakın ilçedeki 2.327 tesis içinde arayın. Arama herkese açık; ödeme için şoför hesabıyla giriş yapılır. "QR ile öde" denince sistem şoförün günlük limitini ve tesisin boş yerini kontrol edip ödemeyi onaylar ya da reddeder.</p>
+  <div class="demo">
+    <div class="panel">
+      <label for="il">İl</label><select id="il"></select>
+      <label for="ilce">İlçe</label><select id="ilce" disabled></select>
+      <label for="tur">Tesis türü</label>
+      <select id="tur"><option value="">Hepsi</option><option>Otopark</option><option>Konaklama</option><optgroup label="Yeme-İçme"><option value="Yeme-İçme">Yeme-İçme (tümü)</option><option value="Lokanta">Lokanta / ev yemeği</option><option value="Pide &amp; Kebap">Pide &amp; kebap salonu</option><option value="Kafe &amp; Çay Ocağı">Kafe &amp; çay ocağı</option><option value="Dinlenme Tesisi">Dinlenme tesisi restoranı</option></optgroup></select>
+      <label for="ara">Tesis adı</label><input id="ara" type="search" placeholder="Örn. pide">
+      <div class="chk"><input type="checkbox" id="agir" checked><label for="agir">Ağır vasıtaya uygun</label></div>
+      <div class="chk"><input type="checkbox" id="dus"><label for="dus">Duş var</label></div>
+      <div class="chk"><input type="checkbox" id="bos" checked><label for="bos">Sadece boş yeri olanlar</label></div>
+      <div class="limit" id="limitk">Kalan günlük limit<b id="kalan">–</b><span id="kalanad"></span></div>
+    </div>
+    <div class="list" id="liste"></div>
+  </div>
+</div></section>
+<div class="qrm" id="ymodal" hidden><div class="qrk yk" role="dialog" aria-modal="true" aria-labelledby="ybaslik">
+  <button class="x" id="ykapat" aria-label="Kapat">×</button>
+  <div class="kick">Puan ve yorumlar</div><h3 id="ybaslik"></h3><div id="yicerik"></div>
+</div></div>
+<div class="qrm" id="qrmodal" hidden><div class="qrk" role="dialog" aria-modal="true" aria-labelledby="qrbaslik">
+  <button class="x" id="qrkapat" aria-label="Kapat">×</button>
+  <div class="kick">QR ile ödeme</div><h3 id="qrbaslik"></h3><p id="qrbilgi"></p>
+  <div id="qradim"><div class="qrkod" id="qrkod"></div><p class="meta">Tesis görevlisi bu kodu okutur. Okutulunca ödeme isteği sunucuya gider.</p><button class="btn a" id="qrgonder">Kod okutuldu · ödemeyi gönder</button></div>
+  <div id="qrsonuc" hidden></div>
+  <div id="qronay" hidden><div class="qrkod" id="qrkod2"></div><p class="meta">Bu onay kodunu tesis görevlisine gösterin. Tesis kendi panelinden okutup doğrular.</p><div id="qrdeg"></div></div>
+</div></div>
+
+<style>
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.wc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;border-top:6px solid var(--c)}
+.wc .ico{width:52px;height:52px;border-radius:14px;background:var(--c);display:grid;place-items:center;margin-bottom:14px}
+.wc .ico svg{width:30px;height:30px}
+.wc h3{margin:0 0 10px;font-size:22px;font-weight:900}
+.wc ul{margin:0;padding-left:18px;color:var(--mut)}.wc li{margin:5px 0}
+@media(max-width:860px){.who{grid-template-columns:1fr}}
+</style>
+<style>
+#sefer{background:var(--navy);color:var(--paper)}
+#sefer .lead{color:#B9C2CF}#sefer .kick{color:var(--amber)}
+.sum{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.sum div{background:var(--navy2);border:1px solid #ffffff1f;border-radius:14px;padding:12px 16px;min-width:130px}
+.sum span{display:block;font-size:12px;color:#9AA5B5;font-weight:600}
+.sum b{font-size:22px;font-weight:900;letter-spacing:-.5px}
+.sim{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;margin-top:22px}
+.mapc{align-self:start;background:#0B1424;border:1px solid #ffffff1a;border-radius:20px;padding:12px;position:relative}
+.mapc svg{width:100%;height:auto;display:block}
+.clock{position:absolute;left:12px;top:10px;display:flex;align-items:baseline;gap:8px;background:var(--amber);color:var(--navy);border-radius:10px;padding:6px 12px;font-weight:900;font-size:20px;letter-spacing:-.5px}
+.clock small{font-size:11px;font-weight:700;letter-spacing:0}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.ctl button{min-height:44px;padding:0 18px;border-radius:11px;border:0;font:inherit;font-weight:800;cursor:pointer}
+.ctl .go{background:var(--amber);color:var(--navy)}.ctl .rs{background:var(--navy2);color:var(--paper);border:1px solid #ffffff33}
+.ctl .lim2{margin-left:auto;font-size:14px;color:#B9C2CF}.ctl .lim2 b{color:var(--paper);font-size:18px}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:4px;background:var(--road);border-radius:4px}
+.tl li{position:relative;padding:10px 12px 10px 56px;border-radius:14px;margin-bottom:6px;transition:background .25s}
+.tl li .dot{position:absolute;left:10px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--navy2);border:3px solid var(--road);display:grid;place-items:center;font-size:12px;font-weight:900}
+.tl li.m .dot{border-color:var(--amber);color:var(--amber)}
+.tl li.done{opacity:.6}
+.tl li.on{background:#ffffff12;opacity:1}
+.tl li.on .dot{background:var(--amber);color:var(--navy);border-color:var(--amber)}
+.tl .tm{font-weight:900;font-size:15px;color:var(--amber);margin-right:8px}
+.tl b.nm{font-size:16px}
+.tl p{margin:3px 0 0;font-size:14px;color:#B9C2CF}
+.tl .pay{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:#1F7A4D;color:#fff}
+.tl .pay[hidden]{display:none}
+.rule{margin-top:22px;background:var(--navy2);border:1px solid #ffffff1f;border-left:5px solid var(--amber);border-radius:14px;padding:16px 18px;font-size:14px;color:#C9D0DA}
+.rule b{color:var(--paper)}
+.note{font-size:13px;color:#8E99AA;margin-top:10px}
+@media(max-width:900px){.sim{grid-template-columns:1fr}.mapc{max-width:420px}}
+.plan{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:26px;background:var(--navy2);border:1px solid #ffffff1f;border-radius:16px;padding:16px}
+.plan label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#B9C2CF;flex:1;min-width:150px}
+.plan input,.plan label select{font-weight:500;min-height:46px;padding:0 12px;border-radius:10px;border:1px solid #ffffff33;background:#0B1424;color:var(--paper);font:inherit;font-size:16px;font-weight:500}
+.plan .sw{flex:none;min-height:46px;width:46px;border-radius:10px;border:1px solid #ffffff33;background:#0B1424;color:var(--amber);font-size:20px;cursor:pointer}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ex button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid #ffffff2a;background:transparent;color:#C9D0DA;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.ex button:hover{border-color:var(--amber);color:var(--amber)}
+.tl li.n .dot{border-color:#7FB3FF;color:#7FB3FF}
+.plan .row2{display:flex;flex-wrap:wrap;gap:12px;width:100%}
+.yer{flex:2;min-width:280px;display:flex;flex-direction:column;gap:6px}.yer>span{font-size:13px;font-weight:700;color:#B9C2CF}
+.r2{display:flex;gap:8px}.r2 select{flex:1;min-width:0;min-height:46px;padding:0 10px;border-radius:10px;border:1px solid #ffffff33;background:#0B1424;color:var(--paper);font:inherit;font-size:16px}
+.r2 select:disabled{opacity:.5}
+.kmsg{font-size:14px;font-weight:700;margin-left:4px}.kmsg.ok{color:#7EE2A8}.kmsg.red{color:#FDBA74}
+.ctl .kay{background:#1F7A4D;color:#fff}
+.ex span{font-size:13px;color:#8E99AA;align-self:center}
+.ttur{color:#9AA5B5;font-size:13px}
+.clock small{font-size:11px}
+</style>
+<style>
+#sefer .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:0}
+#sefer .sum div{min-width:0}
+.sp{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:22px;margin-top:16px;align-items:start}
+.sf{background:var(--navy2);border:1px solid #ffffff1f;border-radius:18px;padding:6px 18px 18px;position:sticky;top:80px;max-height:calc(100vh - 96px);overflow:auto}
+.sf fieldset{border:0;border-bottom:1px solid #ffffff14;margin:0;padding:14px 0}
+.sf legend{font-weight:900;font-size:15px;color:var(--amber);padding:0;margin-bottom:8px}
+.sf .yer{min-width:0}.sf .r2{flex-wrap:wrap}.sf .r2>*{flex:1 1 130px}
+.lb2{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:#B9C2CF;margin-top:10px}
+.lb2 b{color:var(--paper)}
+.sf input,.sf select{min-height:44px;padding:0 10px;border-radius:10px;border:1px solid #ffffff33;background:#0B1424;color:var(--paper);font:inherit;font-size:16px;font-weight:500;width:100%}
+.sf input[type=range]{padding:0;accent-color:var(--amber);border:0;background:none;min-height:32px}
+.sf select:disabled{opacity:.5}
+.vias{list-style:none;margin:8px 0 0;padding:0}
+.vias li{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(0,1fr) 34px 34px 34px;gap:5px;align-items:center;margin-bottom:6px}
+.vias .vn{width:22px;height:22px;border-radius:6px;background:#7FB3FF;color:#0B1424;font-weight:900;font-size:12px;display:grid;place-items:center}
+.vias button{min-height:40px;border-radius:9px;border:1px solid #ffffff2a;background:#0B1424;color:var(--paper);cursor:pointer;font-size:15px}
+.vias button[data-a=sil]{color:#FDBA74}
+.vbtn{display:flex;gap:8px;margin:8px 0 4px;flex-wrap:wrap}
+.ince{min-height:38px;padding:0 12px;border-radius:99px;border:1px dashed #ffffff40;background:transparent;color:var(--amber);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg{display:flex;gap:6px;background:#0B1424;border-radius:12px;padding:4px}
+.seg label{flex:1;text-align:center;padding:9px 6px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;color:#B9C2CF}
+.seg label:has(input:checked){background:var(--amber);color:var(--navy)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.chk2{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:14px}.chk2 input{width:20px!important;min-height:20px!important;accent-color:var(--amber)}
+.ayar summary{cursor:pointer;font-weight:900;color:var(--amber);padding:14px 0 4px;font-size:15px}
+.sum .vurgu{border-color:var(--amber)}.sum .vurgu b{color:var(--amber)}
+.uy{border-radius:14px;padding:12px 16px;margin-top:12px;font-size:14px}
+.uy.ok{background:#1F7A4D33;border:1px solid #1F7A4D;color:#B8F0CF}
+.uy.hata{background:#B4411B33;border:1px solid #E0703F;color:#FFD3BC}.uy.hata ul{margin:6px 0 0;padding-left:18px}
+.uy.bilgi{background:#1652A833;border:1px solid #3D78C9;color:#CFE0FF}
+#sefer .mapc{margin-top:12px;padding:8px;position:relative}
+#tmap{width:100%;height:auto;display:block;aspect-ratio:2/1;border-radius:12px;background:#0A1322}
+#tmap #iller path{fill:#16263B;stroke:#2B3E58;stroke-width:.8}
+#tmap #iller path.yol{fill:#24395A}
+#tmap #iller path:hover{fill:#2E4A72}
+#tmap .rt0{fill:none;stroke:#F5A52466;stroke-linecap:round;stroke-linejoin:round}
+#tmap .rt1{fill:none;stroke:#F5A524;stroke-linecap:round;stroke-linejoin:round}
+#tmap .mc{fill:#F5A524;stroke:#0B1424}#tmap .gc{fill:#7FB3FF;stroke:#0B1424}#tmap .uc{fill:#F4F1EA;stroke:#0B1424}#tmap .ar{fill:#7FB3FF;stroke:#0B1424}
+#tmap .mn{fill:#0B1424;font-weight:900;text-anchor:middle;font-family:Inter,sans-serif}
+#tmap .lb{fill:#F4F1EA;font-weight:800;text-anchor:middle;font-family:Inter,sans-serif;paint-order:stroke;stroke:#0B1424;stroke-linejoin:round}
+#tmap .tg{fill:#F5A524;opacity:.3}#tmap .tb{fill:#F4F1EA;stroke:#0B1424}
+#sefer .clock{left:16px;top:16px}
+.zoom{position:absolute;right:16px;top:16px;background:#0B1424cc;border-style:solid}
+.lej{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#9AA5B5;padding:8px 6px 2px}.lej i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.lej .mc{background:#F5A524}.lej .gc{background:#7FB3FF}.lej .ar{background:#7FB3FF;border-radius:3px}.lej .yl{background:#24395A;border-radius:3px}
+#sefer .ctl{margin:14px 0 6px}
+#sefer .tl li .ust{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+#sefer .tl li .ed{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#sefer .tl li .ed select{min-height:40px;border-radius:9px;border:1px solid #ffffff33;background:#0B1424;color:var(--paper);font:inherit;font-size:14px;padding:0 8px;max-width:100%}
+#sefer .tl li .ed select[data-a=tesis]{flex:1 1 220px}
+#sefer .tl li .ed button{min-height:40px;border-radius:9px;border:1px solid #E0703F;background:transparent;color:#FDBA74;font:inherit;font-size:13px;font-weight:700;padding:0 12px;cursor:pointer}
+#sefer .tl li.g{padding-top:6px;padding-bottom:6px}
+#sefer .tl li.g .nm{font-size:14px;font-weight:600}
+#sefer .tl li.g.sanal{opacity:.7}
+#sefer .tl li.g.ara .dot{border-color:#7FB3FF;color:#7FB3FF}
+#sefer .tl li .ekle{min-height:32px;margin-left:6px;font-size:12px;padding:0 10px}
+#sefer .tl li.ihlal{box-shadow:inset 3px 0 0 #E0703F;background:#B4411B1f}
+#sefer .tl li.ihlal::after{content:"⚠ Bu noktaya kadar kural aşıldı";display:block;color:#FDBA74;font-size:12px;font-weight:700;margin-top:4px}
+@media(max-width:1000px){.sp{grid-template-columns:1fr}.sf{position:static;max-height:none}}
+</style>
+</div>
+<div class="sayfa" id="p-sefer" data-ad="Sefer">
+<section id="sefer"><div class="w">
+  <div class="kick">Sefer planlayıcı <span class="mod">…</span></div>
+  <h2 id="sbas">Niksar'dan Gaziantep'e bir sefer</h2>
+  <p class="lead">Güzergâhı ara duraklarla kurun, yükü ve teslim saatini girin. NakilMola molaları sürüş kurallarına göre yerleştirir; her molanın yerini, tesisini ve süresini değiştirebilir, mola ekleyip silebilirsiniz. Kurala aykırı bir değişiklikte uyarı verir.</p>
+  <div class="ex" id="ex"></div>
+  <div class="sp">
+    <form class="sf" onsubmit="return false">
+      <fieldset><legend>1 · Güzergâh</legend>
+        <div class="yer"><span>Kalkış</span><div class="r2"><select id="kalil" aria-label="Kalkış ili"></select><select id="kalilce" aria-label="Kalkış ilçesi"></select></div></div>
+        <ol class="vias" id="vias"></ol>
+        <div class="vbtn"><button type="button" id="viaekle" class="ince">+ Ara durak ekle</button><button type="button" class="ince" id="sw" title="Kalkış ve varışı değiştir">⇅ Yönü çevir</button></div>
+        <div class="yer"><span>Varış</span><div class="r2"><select id="varil" aria-label="Varış ili"></select><select id="varilce" aria-label="Varış ilçesi"></select></div></div>
+      </fieldset>
+      <fieldset><legend>2 · Zaman</legend>
+        <div class="seg"><label><input type="radio" name="zmod" value="hareket" checked> Hareket saatine göre</label><label><input type="radio" name="zmod" value="teslim"> Teslim saatine göre</label></div>
+        <div class="r2"><label class="lb2">Tarih<input type="date" id="star"></label><label class="lb2"><span id="zetiket">Hareket saati</span><input type="time" id="hsa" value="06:00"></label></div>
+      </fieldset>
+      <fieldset><legend>3 · Yük ve araç</legend>
+        <div class="r2"><label class="lb2">Yük türü<select id="ytur"><option>Genel kargo</option><option>Gıda (soğuk zincir)</option><option>İnşaat malzemesi</option><option>Tekstil</option><option>Otomotiv parçası</option><option>Tarım ürünü</option><option>Tehlikeli madde (ADR)</option></select></label><label class="lb2" style="flex:.6">Tonaj<input type="number" id="yton" min="0" max="40" step="0.5" value="18"></label></div>
+        <label class="lb2">Müşteri / alıcı<input id="ymus" placeholder="Örn. Antep Gıda A.Ş."></label>
+        <label class="lb2">Şoför<select id="ssof"></select></label>
+        <label class="lb2">Araç<select id="sarac"></select></label>
+        <p class="kmsg red" id="yukmsg"></p>
+      </fieldset>
+      <details class="ayar"><summary>4 · Ayarlar</summary>
+        <label class="lb2">Ortalama hız <b id="ahizd">65 km/s</b><input type="range" id="ahiz" min="45" max="85" step="5" value="65"></label>
+        <label class="lb2">Günlük en fazla sürüş<select id="agun"><option value="540">9 saat (normal)</option><option value="600">10 saat (haftada en fazla 2 kez)</option><option value="480">8 saat</option></select></label>
+        <label class="lb2">Molasız en fazla sürüş<select id="aara"><option value="270">4,5 saat (yasal sınır)</option><option value="240">4 saat</option><option value="210">3,5 saat</option><option value="180">3 saat</option></select></label>
+        <label class="chk2"><input type="checkbox" id="agece"> Gece 22:00–06:00 arası sürme</label>
+        <div class="r2"><label class="lb2">Öğle yemeği<input type="time" id="aogle" value="12:00"></label><label class="lb2">Akşam yemeği<input type="time" id="aaksam" value="19:00"></label></div>
+        <button type="button" class="ince" id="asifirla">Ayarları sıfırla</button>
+      </details>
+    </form>
+    <div class="sr">
+      <div class="sum" id="sum"></div>
+      <div id="uyari"></div>
+      <div class="mapc"><div class="clock" id="clk"><small>Saat</small> 06:00</div><button type="button" class="ince zoom" id="zoom">Tüm Türkiye</button>
+        <svg id="tmap" viewBox="10 130 1030 470" aria-label="Türkiye haritası üzerinde sefer rotası"></svg>
+        <div class="lej"><span><i class="mc"></i>mola</span><span><i class="gc"></i>gece konaklama</span><span><i class="ar"></i>ara durak</span><span><i class="yl"></i>geçilen iller</span></div>
+      </div>
+      <div class="ctl"><button class="go" id="go" type="button">▶ Seferi oynat</button><button class="rs" id="rs" type="button">Başa al</button><button class="rs" id="otomatik" type="button" hidden>↺ Otomatik planla</button><button class="kay" id="kaydet" type="button">Seferi kaydet</button></div>
+      <div id="kaydetmsg" class="kmsg"></div>
+      <ol class="tl" id="tl"></ol>
+    </div>
+  </div>
+  <div class="rule"><b>Mola kuralı:</b> Ağır vasıta sürücüsü aralıksız en fazla 4,5 saat araç sürebilir; ardından en az 45 dakika mola vermesi gerekir. Bu mola 15 + 30 dakika olarak ikiye bölünebilir. Günlük sürüş 9 saati geçemez (haftada iki kez 10 saate uzatılabilir); ardından en az 11 saat (kısaltılmış 9 saat) dinlenme gerekir.</div>
+  <p class="note">Mesafeler kuş uçuşu uzaklıktan yaklaşık hesaplanır (yol katsayısı 1,3). İl sınırları: turkey-map-react (MIT). İlçe konumları: GeoNames. Tesisler örnek veridir.</p>
+</div></section>
+<style>
+#panel{background:var(--night);color:var(--paper)}#panel .lead{color:#B9C2CF}#panel .kick{color:var(--amber)}
+.ptop{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.ptop select{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #ffffff33;background:var(--navy2);color:var(--paper);font:inherit;font-size:16px}
+.pk4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.pk4 div{background:var(--navy2);border:1px solid #ffffff1f;border-radius:16px;padding:16px 18px}
+.pk4 span{display:block;font-size:13px;color:#9AA5B5;font-weight:600}.pk4 b{font-size:clamp(22px,2.6vw,30px);font-weight:900;letter-spacing:-.5px}
+.pg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.pc2{background:var(--navy2);border:1px solid #ffffff1f;border-radius:18px;padding:20px}
+.pc2 h3{margin:0 0 14px;font-size:17px;font-weight:800}
+.ch2{display:flex;align-items:flex-end;gap:12px;height:220px;padding-top:24px}
+.ch2 .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.ch2 i{width:100%;background:#2E4A6E;border-radius:8px 8px 0 0;min-height:3px}.ch2 i.h{background:var(--amber)}
+.ch2 em{font-style:normal;font-size:11px;color:#9AA5B5;white-space:nowrap}.ch2 span{font-size:13px;color:#C9D0DA;font-weight:700}
+.hb{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.hb div{height:12px;background:#0B1424;border-radius:8px;overflow:hidden}.hb i{display:block;height:100%;background:var(--amber)}
+.pt2{width:100%;border-collapse:collapse;font-size:14px}.pt2 td:last-child{white-space:nowrap}.pt2 th{text-align:left;color:#9AA5B5;font-weight:600;padding:8px 6px;border-bottom:1px solid #ffffff22}.pt2 td{padding:8px 6px;border-bottom:1px solid #ffffff12}
+.psl{list-style:none;margin:0;padding:0}.psl li{padding:10px 0;border-bottom:1px solid #ffffff12;font-size:14px}.psl li span{color:#9AA5B5;font-size:13px}
+#panel .meta{color:#9AA5B5}
+@media(max-width:900px){.pk4{grid-template-columns:repeat(2,minmax(0,1fr))}.pg{grid-template-columns:1fr}}
+</style>
+</div>
+<div class="sayfa" id="p-panel" data-ad="Panel">
+<section id="panel"><div class="w">
+  <div class="kick"><span id="pkick">Panel</span> <span class="mod">…</span></div>
+  <h2 id="pbas">Her kullanıcıya kendi paneli</h2>
+  <p class="lead" id="plead">Şoför, firma yöneticisi ve tesis işletmecisi giriş yapınca yalnızca kendi verilerini görür. Aşağıdaki deneme hesaplarından biriyle hemen deneyebilirsiniz.</p>
+  <div id="pkilit" class="pkilit" hidden>
+    <div class="kc" style="--c:var(--sign)"><b>Şoför</b><p>Kalan günlük limitini, harcamalarını ve seferlerini görür. Tesiste QR ile öder.</p><button type="button" data-d="0">Şoför olarak dene</button></div>
+    <div class="kc" style="--c:var(--amber2)"><b>Firma yöneticisi</b><p>Şoför ve araç ekler, günlük limitleri belirler, harcama raporunu ve seferleri izler.</p><button type="button" data-d="1">Firma olarak dene</button></div>
+    <div class="kc" style="--c:var(--green)"><b>Tesis işletmecisi</b><p>Boş yerini günceller, şoförün ödeme kodunu doğrular, gelirini görür.</p><button type="button" data-d="2">Tesis olarak dene</button></div>
+    <p class="pkn">Kendi hesabınızı açmak için <button type="button" class="lnk" id="pkayit">üye olun</button>. Şoför hesaplarını firmalar kendi panelinden açar.</p>
+  </div>
+  <div id="pfa" hidden>
+    <div class="ptop" id="ptop"></div>
+    <div class="pk4" id="pkpi"></div>
+    <div class="pg">
+      <div class="pc2"><h3>Son 6 ay harcama</h3><div class="ch2" id="pay"></div></div>
+      <div class="pc2"><h3>Bu ay türe göre</h3><div id="ptur"></div><div id="psofk"><h3 style="margin-top:20px">Bu ay şoförler</h3><div class="scroll"><table class="pt2"><thead><tr><th>Şoför</th><th>İşlem</th><th>Toplam</th></tr></thead><tbody id="psof"></tbody></table></div></div></div>
+    </div>
+    <div class="pg">
+      <div class="pc2"><h3>Son harcamalar</h3><div class="scroll"><table class="pt2"><thead><tr><th>Tarih</th><th id="psonbas">Şoför</th><th>Tesis</th><th>Tür</th><th>Tutar</th></tr></thead><tbody id="pson"></tbody></table></div></div>
+      <div class="pc2"><h3 id="psefbas">Kayıtlı seferler</h3><ul class="psl" id="psefer"></ul></div>
+    </div>
+    <div class="pg" id="pdeg" hidden>
+      <div class="pc2"><h3>Değerlendirme bekleyen tesisler</h3><p class="meta">Ödeme yaptığınız tesislere 1–5 yıldız verin, isterseniz yorum yazın. Puanınız diğer şoförlerin seçimine yardım eder.</p><div id="pbek"></div></div>
+      <div class="pc2"><h3>Son değerlendirmelerim</h3><ul class="psl" id="pbenim"></ul></div>
+    </div>
+    <div class="pg" id="pyonet" hidden>
+      <div class="pc2"><h3>Şoförlerim</h3>
+        <div class="scroll"><table class="pt2"><thead><tr><th>Şoför</th><th>Bugün kalan</th><th>Günlük limit</th></tr></thead><tbody id="pslist"></tbody></table></div>
+        <details class="ekf"><summary>+ Yeni şoför ekle</summary>
+          <form id="fsof" class="ff"><div class="f2"><label>Ad<input id="fsad" required></label><label>Soyad<input id="fssoy" required></label></div>
+          <div class="f2"><label>Giriş e-postası<input id="fsep" type="email" required autocomplete="off"></label><label>İlk şifre (en az 6)<input id="fssf" type="text" minlength="6" required autocomplete="off"></label></div>
+          <div class="f2"><label>Günlük limit (₺)<input id="fslim" type="number" min="0" step="50" value="1500"></label><label>Ehliyet<select id="fseh"><option>CE</option><option>C</option><option>C1E</option><option>C1</option></select></label></div>
+          <button class="kay" type="submit">Şoförü ekle</button></form>
+          <p class="kmsg" id="fsofmsg"></p></details>
+      </div>
+      <div class="pc2"><h3>Araçlarım</h3><ul class="psl" id="palist"></ul>
+        <details class="ekf"><summary>+ Araç ekle</summary>
+          <form id="farac" class="ff"><div class="f2"><label>Plaka<input id="fapl" required placeholder="60 NM 254"></label><label>Kapasite (ton)<input id="fakap" type="number" min="1" max="60" step="0.5" value="26" required></label></div>
+          <label>Marka / model<input id="famod" placeholder="Örn. Mercedes-Benz Actros"></label>
+          <button class="kay" type="submit">Aracı ekle</button></form>
+          <p class="kmsg" id="faracmsg"></p></details>
+      </div>
+    </div>
+  </div>
+  <div id="pts" hidden>
+    <div class="tsb" id="tsb"></div>
+    <div class="pk4" id="tkpi"></div>
+    <div class="pg">
+      <div class="pc2"><h3>Ödeme kodunu doğrula</h3><p class="meta">Şoför ödeme yapınca telefonunda NM-… ile başlayan bir onay kodu çıkar. Kodu okutun ya da yazın; geçerliyse "Kullanıldı" olarak işaretlenir, ikinci kez kullanılamaz.</p>
+        <form id="tqr" class="tqr"><input id="tqrk" placeholder="NM-261230-A1B2C3" autocomplete="off" required><button class="kay" type="submit">Doğrula</button></form><div id="tqrs"></div>
+        <h3 style="margin-top:24px">Tesis bilgisi</h3>
+        <form id="tgun" class="ff"><div class="f2"><label>Boş yer<input id="tgbos" type="number" min="0"></label><label>Ortalama tutar (₺)<input id="tgfiy" type="number" min="0" step="10"></label></div><button class="kay" type="submit">Kaydet</button></form>
+        <p class="kmsg" id="tgunmsg"></p></div>
+      <div class="pc2"><h3>Son rezervasyonlar</h3><div class="scroll"><table class="pt2"><thead><tr><th>Tarih</th><th>Şoför</th><th>Tutar</th><th>Durum</th></tr></thead><tbody id="trez"></tbody></table></div></div>
+    </div>
+    <div class="pc2" style="margin-top:16px"><h3>Şoför yorumları</h3><div id="tyorum"></div></div>
+  </div>
+</div></section>
+<section id="kimler"><div class="w">
+  <div class="kick">Kimler için</div>
+  <h2>Üç kullanıcı, tek platform</h2>
+  <div class="who">
+    <div class="wc" style="--c:var(--sign)"><div class="ico"><svg viewBox="0 0 32 32" fill="#fff"><rect x="2" y="9" width="17" height="13" rx="1.5"/><path d="M19 13h6l4 5v4H19z"/><circle cx="8" cy="24" r="3"/><circle cx="24" cy="24" r="3"/></svg></div><h3>Şoför</h3><ul><li>Rotadaki tesisleri haritada görür</li><li>Boş yer ve puana göre seçer, rezervasyon yapar</li><li>QR kodla nakit taşımadan öder</li><li>Tesisi puanlar, yorum bırakır</li></ul></div>
+    <div class="wc" style="--c:var(--amber2)"><div class="ico"><svg viewBox="0 0 32 32" fill="#fff"><rect x="4" y="16" width="5" height="12"/><rect x="13" y="10" width="5" height="18"/><rect x="22" y="4" width="5" height="24"/></svg></div><h3>Nakliyat firması</h3><ul><li>Her şoföre günlük bütçe limiti tanımlar</li><li>Anlaşmalı tesisleri belirler</li><li>Mola sürelerini ve harcamaları izler</li><li>Aylık harcama raporu alır</li></ul></div>
+    <div class="wc" style="--c:var(--green)"><div class="ico"><svg viewBox="0 0 32 32" fill="#fff"><path d="M3 14 16 5l13 9v2H3z"/><rect x="6" y="16" width="20" height="12"/><rect x="13" y="20" width="6" height="8" fill="#0F7A43"/></svg></div><h3>Tesis işletmecisi</h3><ul><li>Boş kapasiteyi anlık günceller</li><li>QR ödemeleri tek ekrandan alır</li><li>Firmalarla anlaşma yapar</li><li>Puan ve yorumlarla öne çıkar</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+#veritabani{background:#fff}
+.db{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
+.tb{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13px}
+.tb h4{margin:0;background:var(--navy);color:var(--amber);padding:11px 13px;font-size:15px;font-family:ui-monospace,Consolas,monospace}
+.tb ul{list-style:none;margin:0;padding:8px 13px}
+.tb li{padding:4px 0;border-bottom:1px dashed #ddd6c6;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.tb .bag{padding:8px 13px 12px;font-size:12px;font-weight:700;color:var(--sign)}
+.tb li em{font-style:normal;color:var(--mut);font-size:11px}
+.pk{color:#B7791F;font-weight:800}.fk{color:var(--sign);font-weight:800}
+.rel{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+.rel span{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
+figure{margin:40px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px}
+figure img{width:100%;border-radius:12px;display:block}
+figcaption{font-size:14px;color:var(--mut);padding-top:10px}
+@media(max-width:1000px){.db{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</div>
+<div class="sayfa" id="p-vt" data-ad="Veritabanı">
+<section id="veritabani"><div class="w">
+  <div class="kick">Veritabanı ve sistem tasarımı</div>
+  <h2>On tablo, tek şema</h2>
+  <p class="lead">MySQL (XAMPP) üzerindeki <code>nakilmola</code> veritabanı. Öneri raporundaki firma–şoför–tesis–rezervasyon–harcama tasarımı ile vizedeki şoför–araç–sefer–mola tasarımı tek şemada birleştirildi. Şoför–tesis çoka-çok ilişkisini rezervasyon, sefer–mola ilişkisini mola tablosu çözer. Üyelik için eklenen kullanıcı tablosu her giriş hesabını bir şoföre, firmaya ya da tesise bağlar; değerlendirme tablosu şoförün ödeme yaptığı tesise verdiği puanı ve yorumu tutar. Kartlarda her tablonun hangi tabloya bağlı olduğu yazar; bağlantıyı sağlayan anahtar alanlar E-R diyagramında gösterilir.</p>
+  <div class="db"><div class="tb"><h4>firma</h4><ul><li>firma_adi</li><li>vergi_no<em>UNIQUE</em></li><li>telefon, eposta</li></ul><div class="bag">Ana tablo</div></div><div class="tb"><h4>sofor</h4><ul><li>ad, soyad</li><li>ehliyet_sinifi</li><li>gunluk_limit<em>CHECK ≥ 0</em></li></ul><div class="bag">Bağlı: firma</div></div><div class="tb"><h4>arac</h4><ul><li>plaka<em>UNIQUE</em></li><li>model, kapasite_ton</li><li>durum<em>Aktif/Bakımda</em></li></ul><div class="bag">Bağlı: firma</div></div><div class="tb"><h4>tesis</h4><ul><li>tesis_adi, tesis_turu, alt_tur</li><li>il, ilce, enlem, boylam</li><li>agir_vasita_uygun, dus</li><li>kapasite, bos_kapasite<em>CHECK</em></li><li>ort_puan, ort_fiyat</li></ul><div class="bag">Ana tablo</div></div><div class="tb"><h4>sefer</h4><ul><li>kalkis, varis, mesafe_km</li><li>planlanan_cikis / varis<em>CHECK</em></li><li>durum</li></ul><div class="bag">Bağlı: şoför, araç</div></div><div class="tb"><h4>mola</h4><ul><li>sira, mola_yeri, km</li><li>baslangic / bitis<em>CHECK</em></li><li>mola_turu</li></ul><div class="bag">Bağlı: sefer, tesis</div></div><div class="tb"><h4>rezervasyon</h4><ul><li>qr_kod<em>UNIQUE</em></li><li>durum, red_nedeni</li></ul><div class="bag">Bağlı: şoför, tesis, sefer</div></div><div class="tb"><h4>harcama</h4><ul><li>harcama_turu</li><li>tutar<em>CHECK &gt; 0</em></li><li>harcama_tarihi</li></ul><div class="bag">Bağlı: rezervasyon</div></div><div class="tb ku"><h4>kullanici</h4><ul><li>eposta<em>UNIQUE</em></li><li>sifre_hash<em>password_hash</em></li><li>ad_soyad, rol<em>şoför/firma/tesis</em></li><li>son_giris</li></ul><div class="bag">Bağlı: şoför, firma veya tesis</div></div><div class="tb ku"><h4>degerlendirme</h4><ul><li>rezervasyon_id<em>UNIQUE</em></li><li>puan<em>CHECK 1–5</em></li><li>yorum, tarih</li></ul><div class="bag">Bağlı: rezervasyon, şoför, tesis</div></div></div>
+  <div class="rel"><span>firma 1 — N sofor</span><span>firma 1 — N arac</span><span>sofor 1 — N sefer</span><span>arac 1 — N sefer</span><span>sefer 1 — N mola</span><span>tesis 1 — N mola</span><span>sofor 1 — N rezervasyon</span><span>tesis 1 — N rezervasyon</span><span>rezervasyon 1 — 1 harcama</span><span>sofor 1 — 1 kullanici</span><span>firma 1 — N kullanici</span><span>tesis 1 — 1 kullanici</span><span>rezervasyon 1 — 1 degerlendirme</span><span>tesis 1 — N degerlendirme</span></div>
+  <figure><img src="img/er_kavramsal.svg" alt="NakilMola kavramsal E-R diyagramı: firma, araç, tesis, şoför, sefer, mola, rezervasyon, harcama, kullanıcı ve değerlendirme arasındaki ilişkiler"><figcaption>Kavramsal E-R diyagramı: varlıklar ve aralarındaki ilişkiler (1 = bir, N = çok). Anahtar alanlı ayrıntılı diyagram proje klasöründe <code>img/er.svg</code>.</figcaption></figure>
+  <figure><img src="img/dfd.jpg" alt="NakilMola veri akış diyagramı, seviye 0 ve 1"><figcaption>Veri akış diyagramı (DFD), seviye 0 ve 1.</figcaption></figure>
+</div></section>
+
+<style>
+.tech{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.tech span{padding:11px 16px;border-radius:12px;background:var(--navy2);border:1px solid #ffffff1f;font-weight:700;font-size:15px}
+.tech span b{color:var(--amber);font-weight:700;margin-right:6px}
+footer{background:var(--night);color:#B9C2CF;padding:44px 0;font-size:14px;border-top:4px solid var(--amber)}
+footer .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:var(--paper)}
+footer .fb{display:flex;gap:12px;align-items:center}
+footer .fb img{width:44px;height:44px}
+</style>
+<section class="dark" id="teknoloji"><div class="w">
+  <div class="kick">Teknoloji</div>
+  <h2>Nasıl inşa ediliyor</h2>
+  <p class="lead">İnternetsiz kalma ihtimaline karşı son rota ve tesis bilgisi çevrimdışı önbelleğe alınır; harita yanıtı 3 saniyenin altında hedeflenir.</p>
+  <div class="tech"><span><b>Mobil</b>PWA şoför uygulaması (telefona kurulur)</span><span><b>Backend</b>PHP 8 · REST API (JSON)</span><span><b>Veritabanı</b>MySQL / MariaDB (XAMPP)</span><span><b>Rota</b>Kendi planlama algoritması · 81 il, 922 ilçe</span><span><b>Ödeme</b>QR kod</span><span><b>Üyelik</b>Rol tabanlı giriş · password_hash · PHP oturumu</span><span><b>Panel</b>HTML · CSS · JavaScript</span></div>
+</div></section>
+
+<footer><div class="w">
+  <div class="fb"><img src="img/logo.svg" alt=""><div><b style="font-size:17px">NakilMola</b><br>Mesleki Çözümleme I (BP207) · 2026–2027 Güz</div></div>
+  <div>Tokat Gaziosmanpaşa Üniversitesi · Niksar MYO<br>Bilgisayar Teknolojileri Bölümü</div>
+  <div>Hazırlayan: <b>Abdurrezzak Yılmaz</b> (254309048)<br>Ders sorumlusu: Öğr. Gör. Muhammet Esat Özdağ<br><a href="https://github.com/abdurrezzakyilmaz">github.com/abdurrezzakyilmaz</a></div>
+</div></footer>
+</div>
+</main>
+<button type="button" class="okp sol" id="pgeri" aria-label="Önceki sayfa"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button type="button" class="okp sag" id="pileri" aria-label="Sonraki sayfa"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+
+
+<style>
+/* ===== Afiş teması (açık): krem zemin, otoyol tabelası mavisi, mesafe tabelası yeşili, gün batımı turuncusu ===== */
+:root{--sunset:linear-gradient(90deg,#3B2A55,#C4553A 55%,#F5A524);--sign:#1652A8;--green:#0F7A43;--paper:#F4F1EA;--paper2:#EAE4D6;--sky:#EAF2FB;--line2:#DDD5C4}
+.kick{display:inline-flex;align-items:center;gap:8px;background:var(--sign);color:#fff!important;border:2px solid #fff;box-shadow:0 0 0 2px var(--sign);border-radius:9px;padding:3px 11px;font-size:13px;font-weight:800;margin:2px 2px 6px}
+.kick .mod{margin-left:2px}
+section{position:relative}
+h2{letter-spacing:-1.3px}
+/* bölüm zeminleri: hepsi açık renk */
+.dark,#sorun,#teknoloji{background:var(--paper)!important;color:var(--ink)!important}
+#uygulama{background:linear-gradient(180deg,var(--sky),#F8FAFD)!important;color:var(--ink)!important}
+#sefer{background:#fff!important;color:var(--ink)!important}
+#panel{background:var(--sky)!important;color:var(--ink)!important}
+#nasil,#kimler{background:var(--paper)}#demo{background:var(--paper2)}#veritabani{background:#fff}
+.dark .lead,#uygulama .lead,#sefer .lead,#panel .lead,#teknoloji .lead{color:var(--mut)!important}
+.dark h2,#uygulama h2,#sefer h2,#panel h2{color:var(--ink)!important}
+section:not(.hero)::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,#F5A524 0 36px,transparent 36px 64px);opacity:.85}
+/* hero: gün batımı gökyüzü, koyu zemin yok */
+.hero{background:linear-gradient(180deg,#A9CDEE 0%,#CFE2F2 100%)!important;color:var(--ink)}
+.scn::before{background:linear-gradient(#CFE2F2,#CFE2F200)!important}
+.hero .slog{color:var(--ink);text-shadow:none}.hero .slog em{color:#B4411B}
+.btn.a{box-shadow:0 6px 18px #F5A52455}
+.btn.g{border:2px solid #fff;background:var(--sign);color:#fff;box-shadow:0 0 0 2px var(--sign)}
+/* üst menü */
+header.top{background:rgba(255,255,255,.94)!important;color:var(--ink)!important;border-bottom:3px solid var(--sign)!important;box-shadow:0 2px 14px #1652A814}
+header nav a:hover{background:#1652A810}
+.brand span{color:var(--amber2)}
+.stats{background:var(--sign);color:#fff;border-top:4px solid #fff;border-bottom:4px solid #fff;box-shadow:0 4px 0 var(--sign),0 -4px 0 var(--sign)}
+.stats div.s{border-left:2px solid #ffffff40}.stats span{color:#DCE6F7}
+/* problem kartları */
+.pc{background:#fff!important;border:1px solid var(--line2)!important;box-shadow:0 8px 24px #141B270a}
+.pc h3{color:var(--ink)}.pc p{color:var(--mut)!important}.pc .big{opacity:.22}
+/* tesis bul */
+.t{border-left-color:var(--sign)}.t .r b{color:var(--ink)}
+.t button{background:var(--sign)}.t button:hover{background:#0E3F86}
+.t.benim{box-shadow:0 0 0 3px var(--green)}
+.panel{background:#fff!important;color:var(--ink)!important;border:2px solid var(--sign);box-shadow:0 10px 30px #1652A81a}
+.panel label{color:var(--mut)!important}
+.panel select,.panel input[type=number],.panel input[type=search]{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line2)!important}
+.limit{background:var(--green);color:#fff;border:2px solid #fff;box-shadow:0 0 0 2px var(--green)}.limit b{color:#fff}
+.limit.kapali{background:var(--paper);color:var(--ink);box-shadow:0 0 0 2px var(--line2);display:flex;flex-direction:column;gap:6px;font-size:14px}
+.limit.kapali button{min-height:42px;border:0;border-radius:10px;background:var(--sign);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.more{color:var(--sign)}
+.wc{border-top-width:8px}
+.tb h4{background:var(--sign);color:#fff}
+.rel span{background:var(--paper);border-color:#D8CFBB}
+.mod{background:#E9E2D2!important;color:var(--mut)!important}.mod.on{background:#DDF1E5!important;color:#1F7A4D!important}
+/* sefer planlayıcı */
+.sf{background:var(--paper)!important;border:1px solid var(--line2)!important}
+.sf fieldset{border-bottom-color:var(--line2)!important}
+.sf legend{display:inline-block;background:var(--sign);color:#fff!important;border:2px solid #fff;box-shadow:0 0 0 2px var(--sign);border-radius:8px;padding:2px 10px;font-size:14px}
+.sf input,.sf select,.vias button,#sefer .tl li .ed select{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line2)!important}
+.sf input[type=range]{background:none!important;border:0!important}
+.lb2{color:var(--mut)!important}.lb2 b{color:var(--ink)!important}
+.ayar summary{color:var(--sign)!important}
+.ince{border-color:#C9BFA8!important;color:var(--amber2)!important}
+.vias button[data-a=sil],#sefer .tl li .ed button{color:#B4411B!important;border-color:#E0A58C!important}
+.ex button{border-color:var(--line2)!important;color:var(--ink)!important;background:#fff!important}.ex button:hover{border-color:var(--amber)!important;color:var(--amber2)!important}
+.ex span{color:var(--mut)!important}
+.sum div{background:#fff!important;border:1px solid var(--line2)!important}.sum span{color:var(--mut)!important}
+.sum .vurgu b{color:var(--amber2)!important}
+#sefer .sum div:nth-child(5){background:var(--green)!important;border-color:var(--green)!important;color:#fff}
+#sefer .sum div:nth-child(5) span{color:#DDF1E5!important}
+.mapc{background:#fff!important;border:1px solid var(--line2)!important;box-shadow:0 10px 30px #141B270d}
+#tmap{background:#D8E9F7!important}
+#tmap #iller path{fill:#FBF8F1!important;stroke:#C9BFA8!important}
+#tmap #iller path.yol{fill:#FCE3B0!important}
+#tmap #iller path:hover{fill:#F7D58F!important}
+#tmap .rt0{stroke:#F5A52499!important}#tmap .rt1{stroke:#D97706!important}
+#tmap .lb{fill:var(--ink)!important;stroke:#fff!important}
+#tmap .mc,#tmap .gc,#tmap .uc,#tmap .ar{stroke:#fff!important}#tmap .uc{fill:var(--sign)!important}
+.ctl .rs{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line2)!important}
+.ctl .lim2{color:var(--mut)!important}.ctl .lim2 b{color:var(--ink)!important}
+.ctl .kay,.kay{background:var(--green)!important;color:#fff}
+.kmsg.ok{color:#0F7A43!important}.kmsg.red{color:#B4411B!important}
+.tl li .dot{background:#fff!important}
+.tl li.on{background:#FFF1D6!important}
+.tl .tm{color:var(--amber2)!important}
+.tl p{color:var(--mut)!important}
+.tl li.n .dot,#sefer .tl li.g.ara .dot{border-color:var(--sign)!important;color:var(--sign)!important}
+.vias .vn{background:var(--sign)!important;color:#fff!important}
+#sefer .tl li.ihlal{background:#FDEDE6!important}#sefer .tl li.ihlal::after{color:#B4411B!important}
+.uy.ok{background:#E3F4EA!important;color:#0F5C33!important}
+.uy.hata{background:#FDEDE6!important;color:#8A2E10!important}
+.uy.bilgi{background:#E6EFFB!important;color:#123F80!important}
+/* paneller */
+.pk4 div,.pc2{background:#fff!important;border:1px solid var(--line2)!important;box-shadow:0 6px 20px #141B270a}
+.pk4 span{color:var(--mut)!important}
+.pk4 div:first-child{background:var(--green)!important;border-color:var(--green)!important;color:#fff}.pk4 div:first-child span{color:#DDF1E5!important}
+.ch2 i{background:#BFD3EE!important}.ch2 i.h{background:linear-gradient(180deg,#F5A524,#C4553A)!important}
+.ch2 em{color:var(--mut)!important}.ch2 span{color:var(--ink)!important}
+.hb div{background:#EEF2F8!important}
+.pt2 th{color:var(--mut)!important;border-bottom-color:var(--line2)!important}.pt2 td{border-bottom-color:#EEE8DC!important}
+.psl li{border-bottom-color:#EEE8DC!important}.psl li span,#panel .meta{color:var(--mut)!important}
+/* alt bilgi */
+footer{background:var(--paper2)!important;color:var(--mut)!important;border-top:0!important;position:relative}
+footer b{color:var(--ink)!important}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--sunset)}
+.sign{color:#fff}
+.hero{background:linear-gradient(180deg,#9EC7EC 0,#CFE2F2 420px,#CFE2F2 100%)!important}
+.seg{background:#fff!important;border:1px solid var(--line2)}.seg label{color:var(--mut)!important}.seg label:has(input:checked){background:var(--amber)!important;color:var(--ink)!important}
+.zoom{background:#ffffffee!important;color:var(--sign)!important;border-color:var(--sign)!important}
+.rule{background:#FFF6E3!important;color:var(--ink)!important;border-color:var(--amber)!important}
+.tech span{background:#fff!important;border:1px solid var(--line2)!important;color:var(--ink)!important}.tech span b{color:var(--sign)!important}
+#uygulama .lead a{color:var(--sign)!important}
+.rule b{color:var(--ink)!important}
+.pcap{color:var(--ink)!important}.pcap span{color:var(--mut)!important}
+</style>
+<style>
+/* ===== Üyelik: giriş penceresi, hesap düğmesi, paneller ===== */
+#uyebtn{position:relative;margin-left:6px}
+.ugb{min-height:40px;padding:0 16px;border-radius:10px;border:2px solid var(--sign);background:#fff;color:var(--sign);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.ugb:hover{background:var(--sign);color:#fff}
+.uchip{display:flex;align-items:center;gap:8px;min-height:44px;padding:3px 12px 3px 4px;border-radius:99px;border:1px solid var(--line2);background:#fff;font:inherit;cursor:pointer;text-align:left;color:var(--ink)}
+.uchip i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:900;background:var(--c,var(--sign))}
+.uchip span{display:flex;flex-direction:column;line-height:1.15;max-width:170px}.uchip b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.uchip small{font-size:11px;color:var(--mut);font-weight:700}
+.r-sofor{--c:var(--sign)}.r-firma{--c:var(--amber2)}.r-tesis{--c:var(--green)}
+.umenu{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line2);border-radius:14px;box-shadow:0 18px 40px #141B2726;min-width:250px;padding:8px;z-index:30;color:var(--ink)}
+.umenu[hidden]{display:none}
+.umh{padding:8px 10px 10px;border-bottom:1px solid var(--line2);margin-bottom:6px}.umh b{display:block}.umh span{display:block;font-size:12px;color:var(--mut)}
+.umenu a,.umenu button{display:block;width:100%;text-align:left;padding:10px;border-radius:9px;text-decoration:none;font:inherit;font-size:14px;font-weight:600;border:0;background:none;cursor:pointer;color:var(--ink);opacity:1}
+.umenu a:hover,.umenu button:hover{background:var(--paper)}.umenu button{color:#B4411B}
+@media(max-width:860px){.uchip span{display:none}.uchip{padding:3px}}
+.um{position:fixed;inset:0;background:#141B2799;z-index:60;display:grid;place-items:center;padding:16px;overflow:auto}
+.um[hidden]{display:none}
+.uk{background:#fff;color:var(--ink);border-radius:22px;padding:26px;width:min(520px,100%);position:relative;box-shadow:0 30px 80px #0006;border-top:8px solid var(--sign)}
+.ux{position:absolute;right:10px;top:8px;width:44px;height:44px;border:0;background:none;font-size:28px;cursor:pointer;color:var(--mut)}
+.ulogo{display:flex;align-items:center;gap:10px;margin-bottom:12px}.ulogo img{width:36px;height:36px}.ulogo b{font-size:20px;font-weight:900}.ulogo span{color:var(--amber2)}
+.unot{background:#FFF1D6;border:1px solid #F5C76B;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;margin:0 0 12px}
+.usek{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:12px;padding:4px;margin-bottom:14px}
+.usek button{min-height:42px;border:0;border-radius:9px;background:none;font:inherit;font-weight:800;color:var(--mut);cursor:pointer}
+.usek button.on{background:#fff;color:var(--sign);box-shadow:0 2px 8px #141B2714}
+.uf label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mut);margin-top:10px}
+.uf input:not([type=checkbox]):not([type=radio]),.uf select{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);font:inherit;font-size:16px;color:var(--ink);background:#fff;width:100%}
+.uf input:focus,.uf select:focus{outline:2px solid var(--sign);outline-offset:1px}
+.u2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.u2[hidden],.uf [data-r][hidden]{display:none}
+.uck{display:flex;flex-direction:column;justify-content:flex-end;gap:4px}.uck label{flex-direction:row;align-items:center;gap:8px;margin-top:4px;color:var(--ink)}
+.ubtn{width:100%;min-height:48px;margin-top:16px;border:0;border-radius:12px;background:var(--sign);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.ubtn:hover{background:#0E3F86}
+.umsg{min-height:1.2em;margin:10px 0 0;font-size:14px;font-weight:700;color:var(--mut)}.umsg.red{color:#B4411B}
+.udemo{border-top:1px dashed var(--line2);margin-top:8px;padding-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.udemo span{width:100%;font-size:13px;color:var(--mut);font-weight:600}
+.udemo button{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 12px;border-radius:99px;border:1px solid var(--line2);background:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
+.udemo button:hover{border-color:var(--sign)}.udemo i{width:10px;height:10px;border-radius:50%}
+.urol{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.urol label{margin:0;cursor:pointer}.urol input{position:absolute;opacity:0}
+.urol span{display:block;border:2px solid var(--line2);border-radius:12px;padding:10px 12px;font-size:12px;font-weight:500;color:var(--mut);height:100%}
+.urol b{display:block;font-size:15px;color:var(--ink);margin-bottom:2px}
+.urol input:checked+span{border-color:var(--sign);background:#EEF4FC}.urol input:focus-visible+span{outline:2px solid var(--sign)}
+.uip{font-size:13px;color:var(--mut);margin:10px 0 0}
+@media(max-width:520px){.u2,.urol{grid-template-columns:1fr}.uk{padding:20px}}
+.utoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 12px 30px #0004;max-width:calc(100% - 32px)}
+.utoast.ok{background:var(--green)}.utoast.red{background:#B4411B}.utoast[hidden]{display:none}
+/* panel: giriş yapılmamış */
+.pkilit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.pkilit[hidden],#pfa[hidden],#pts[hidden],#pyonet[hidden],#psofk[hidden]{display:none}
+.kc{background:#fff;border:1px solid var(--line2);border-top:8px solid var(--c);border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.kc b{font-size:20px;font-weight:900}.kc p{color:var(--mut);margin:6px 0 16px;flex:1}
+.kc button{min-height:46px;border:0;border-radius:12px;background:var(--c);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.pkn{grid-column:1/-1;margin:4px 0 0;color:var(--mut)}
+.lnk{border:0;background:none;padding:0;font:inherit;font-weight:800;color:var(--sign);text-decoration:underline;cursor:pointer}
+@media(max-width:860px){.pkilit{grid-template-columns:1fr}}
+.ptop{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:0;margin-top:22px}.ptop b{font-size:22px;font-weight:900}.ptop span{color:var(--mut);font-size:14px}
+/* firma yönetimi */
+.ekf{margin-top:14px;border-top:1px dashed var(--line2);padding-top:10px}
+.ekf summary{cursor:pointer;font-weight:800;color:var(--sign);min-height:36px;display:flex;align-items:center}
+.ff label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mut);margin-top:10px}
+.ff input,.ff select,.lim input,.tqr input{min-height:42px;padding:0 10px;border-radius:10px;border:1px solid var(--line2);font:inherit;font-size:15px;color:var(--ink);background:#fff;width:100%}
+.ff .kay,.tqr .kay{margin-top:12px;min-height:44px;padding:0 18px;border:0;border-radius:11px;font:inherit;font-weight:800;cursor:pointer}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lim{display:flex;gap:6px}.lim input{width:110px;min-height:38px}.lim button{min-height:38px;padding:0 10px;border:1px solid var(--sign);border-radius:9px;background:#fff;color:var(--sign);font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.psl li.arac{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.durum{min-height:34px;padding:0 12px;border-radius:99px;border:0;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.durum.akt{background:#DDF1E5;color:#0F5C33}.durum.bak{background:#FDE3D6;color:#8A2E10}
+/* tesis paneli */
+.tsb{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-top:22px;background:var(--green);color:#fff;border:3px solid #fff;box-shadow:0 0 0 3px var(--green);border-radius:16px;padding:16px 20px}
+.tsb b{display:block;font-size:24px;font-weight:900}.tsb span{color:#DDF1E5;font-size:14px}.tsb .lnk{color:#fff}
+#tkpi div:first-child{background:#fff!important;border-color:var(--line2)!important;color:var(--ink)}#tkpi div:first-child span{color:var(--mut)!important}
+#tkpi small{font-size:16px;color:var(--mut)}
+.pm{display:flex;gap:8px;margin:8px 0 0}.pm button{width:44px;height:40px;border-radius:10px;border:1px solid var(--line2);background:var(--paper);font-size:22px;font-weight:800;cursor:pointer;color:var(--ink)}
+.pm button:hover{border-color:var(--green)}
+.tqr{display:flex;gap:8px;align-items:flex-end}.tqr input{font-family:ui-monospace,Consolas,monospace;text-transform:uppercase}.tqr .kay{margin-top:0}
+.tqs{margin-top:12px;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.tqs b{font-size:16px}.tqs.ok{background:#E3F4EA;color:#0F5C33;border:1px solid #9AD3B2}.tqs.red{background:#FDEDE6;color:#8A2E10;border:1px solid #F0B49C}
+.rz{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px}.rz.on{background:#E6EFFB;color:#123F80}.rz.ku{background:#DDF1E5;color:#0F5C33}.rz.re{background:#FDE3D6;color:#8A2E10}
+.kod{font-family:ui-monospace,Consolas,monospace;font-size:11px}
+#qronay .qrkod{width:180px;height:180px}
+.tb.ku h4{background:#3A4A63!important}
+.sonuc .okod{font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:13px}
+</style>
+<style>
+/* ===== Yandan kaydırmalı sayfalar ===== */
+:root{--ust:67px}
+html,body{height:100%}
+html{scroll-behavior:auto;scroll-padding-top:0}
+body{overflow:hidden}
+#sayfalar{display:flex;height:calc(100vh - var(--ust));height:calc(100dvh - var(--ust));overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+#sayfalar::-webkit-scrollbar{display:none}
+.sayfa{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overscroll-behavior-y:contain}
+.sayfa:focus{outline:none}
+.panel{top:16px!important}
+.sf{top:16px!important;max-height:calc(100dvh - var(--ust) - 32px)!important}
+header nav a.on{background:var(--sign);color:#fff;opacity:1}
+header nav a.dis{color:var(--mut)}
+.okp{position:fixed;top:50%;z-index:25;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:3px solid #fff;background:var(--sign);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 2px var(--sign),0 10px 24px #1652A855;transition:opacity .2s,transform .2s}
+.okp:hover{transform:scale(1.08)}
+.okp.sol{left:14px}.okp.sag{right:14px}
+.okp[hidden]{display:none}
+.serit{background:#fff;border-top:1px solid #EEE8DC}
+.serit .w{display:flex;align-items:center;height:62px;padding-bottom:6px;overflow-x:auto;scrollbar-width:none;gap:0}
+.serit .w::-webkit-scrollbar{display:none}
+.serit button{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:9px;min-width:max-content;height:40px;padding:0 14px;border:0;border-radius:11px;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--mut);cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
+.serit button b{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;border:2px solid #C9BFA8;background:#fff;color:var(--mut);transition:all .25s}
+.serit button:hover:not(.on){background:var(--paper);color:var(--ink)}
+.serit button.gecti{color:var(--ink)}.serit button.gecti b{border-color:var(--sign);color:var(--sign)}
+.serit button.on{background:var(--sign);color:#fff;box-shadow:inset 0 0 0 2px #fff,0 0 0 2px var(--sign),0 6px 16px #1652A840}
+.serit button.on b{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.serit .ara{flex:0 1 30px;min-width:10px;height:3px;background:repeating-linear-gradient(90deg,#F5A524 0 7px,transparent 7px 12px);opacity:.8}
+.yol{position:relative;height:6px;background:#E6DFD0;overflow:visible}
+.yol span{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#F5A524,#C4553A);transition:width .55s cubic-bezier(.3,.8,.3,1)}
+.yol svg{position:absolute;top:-13px;left:0;transform:translateX(-50%);transition:left .55s cubic-bezier(.3,.8,.3,1);filter:drop-shadow(0 2px 2px #0003)}
+header.top{border-bottom:0!important}
+header.top .w{height:58px}
+.ugb{white-space:nowrap}
+@media(max-width:980px){.serit button{padding:0 8px;gap:6px;font-size:13px}.serit button b{width:22px;height:22px;font-size:11px}.serit .ara{flex:0 1 14px;min-width:6px}.serit .w{padding-left:12px;padding-right:12px}}
+@media(max-width:860px){header nav a.dis span{display:none}.serit button{flex:0 0 auto;font-size:13px;padding:0 10px}header nav a.dis{display:inline-flex!important}}
+@media (prefers-reduced-motion:reduce){.yol span,.yol svg,.serit button,.serit button b{transition:none}}
+.sonraki{display:flex;justify-content:center;padding:28px 24px 44px;background:inherit}
+.sonraki button{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;border:2px solid #fff;background:var(--sign);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 0 0 2px var(--sign)}
+.sonraki button small{font-weight:600;opacity:.8}
+
+@media(max-width:1180px){.okp{display:none}}
+@media (prefers-reduced-motion:reduce){.okp{transition:none}}
+</style>
+<style>
+/* ===== Puan ve yorum ===== */
+.ylink{border:0;background:none;padding:0;font:inherit;color:var(--sign);font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.yk{text-align:left;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto}
+.yk .kick{margin-left:0}
+.yozet{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--paper);border-radius:14px;padding:14px 16px;margin:6px 0 14px}
+.yozet .yb{text-align:center}.yozet .yb b{display:block;font-size:42px;font-weight:900;line-height:1}.yozet .yb span{font-size:12px;color:var(--mut)}
+.ydag div{display:grid;grid-template-columns:28px 1fr 26px;gap:8px;align-items:center;font-size:12px;color:var(--mut);margin:3px 0}
+.ydag i{display:block;height:8px;border-radius:6px;background:#E6DFD0;overflow:hidden}.ydag i s{display:block;height:100%;background:var(--amber)}
+.yl{list-style:none;margin:0;padding:0}.yl li{padding:12px 0;border-bottom:1px solid #EEE8DC}.yl li:last-child{border-bottom:0}
+.yl .yu{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut)}.yl .yu b{color:var(--ink)}
+.yl p{margin:4px 0 0;font-size:14px;color:var(--ink)}
+.yd{color:var(--amber)!important;letter-spacing:1px;font-size:15px!important;display:inline!important}.yd em{color:#D9D2C3!important;font-style:normal}
+.dform{background:#FFF8EA;border:1px solid #F5D08A;border-radius:14px;padding:14px;margin-top:12px;text-align:left}
+.dform h4{margin:0 0 6px;font-size:15px}
+.yld{display:flex;gap:4px}
+.yld button{width:42px;height:42px;border:0;background:none;font-size:32px;line-height:1;cursor:pointer;color:#D9D2C3;padding:0;transition:transform .1s}
+.yld button.on{color:var(--amber)}.yld button:hover{transform:scale(1.15)}
+.yld button:focus-visible{outline:2px solid var(--sign);border-radius:8px}
+.dform textarea{width:100%;min-height:64px;margin-top:8px;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;resize:vertical;background:#fff;color:var(--ink)}
+.dform .dalt{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+.dform .dalt button{min-height:42px;padding:0 18px;border:0;border-radius:10px;background:var(--sign);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.dform .dalt button:disabled{opacity:.5;cursor:default}
+.dform .dmsg{font-size:13px;font-weight:700}.dform .dmsg.ok{color:var(--green)}.dform .dmsg.red{color:#B4411B}
+.dform.bitti{background:#E3F4EA;border-color:#9AD3B2}
+#pbek .dform{margin-top:10px}#pbek .dform h4 span{font-weight:500;color:var(--mut);font-size:13px}
+#pdeg[hidden]{display:none}
+</style>
+<script src="js/veri.js"></script><script src="js/planlayici.js"></script><script src="js/api.js"></script><script src="js/qrcode.js"></script><script src="js/ornek_tesisler.js"></script><script src="js/ornek_rapor.js"></script><script src="js/harita.js"></script><script src="js/sefer.js"></script>
+<script src="js/sayfalar.js"></script><script src="js/uyelik.js"></script><script src="js/site.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
